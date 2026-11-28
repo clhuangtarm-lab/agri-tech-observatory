@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>薩爾瓦多TLÁLOC整合衛星遙測與作物模型，規劃小農信貸風險評分｜農業科技觀測站</title>
+<meta name="description" content="薩爾瓦多農業金融科技公司TLÁLOC將衛星影像、植生指數、雷達資料、APSIM作物模擬及農業氣候風險分析整合至共用資料架構，開發農場管理平台AgriOS、農業AI輔導工具Agritutor AI及農業人才媒合服務。公司規劃以農地生產條件及經營資料建立風險評分，協助小農準備信貸申請，並正在開發農業資安">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/595/">
+<meta property="og:title" content="薩爾瓦多TLÁLOC整合衛星遙測與作物模型，規劃小農信貸風險評分｜農業科技觀測站">
+<meta property="og:description" content="薩爾瓦多農業金融科技公司TLÁLOC將衛星影像、植生指數、雷達資料、APSIM作物模擬及農業氣候風險分析整合至共用資料架構，開發農場管理平台AgriOS、農業AI輔導工具Agritutor AI及農業人才媒合服務。公司規劃以農地生產條件及經營資料建立風險評分，協助小農準備信貸申請，並正在開發農業資安">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/595/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/595.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "薩爾瓦多TLÁLOC整合衛星遙測與作物模型，規劃小農信貸風險評分", "description": "薩爾瓦多農業金融科技公司TLÁLOC將衛星影像、植生指數、雷達資料、APSIM作物模擬及農業氣候風險分析整合至共用資料架構，開發農場管理平台AgriOS、農業AI輔導工具Agritutor AI及農業人才媒合服務。公司規劃以農地生產條件及經營資料建立風險評分，協助小農準備信貸申請，並正在開發農業資安服務。", "datePublished": "2026-11-28", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/595/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/595.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>薩爾瓦多TLÁLOC整合衛星遙測與作物模型，規劃小農信貸風險評分</h1><div class="meta"><span>發布日 2026-11-28</span><span>原文語言：英文</span><span>來源機構：AgFunder News</span><a class="tag" href="../../topic/a/">智慧農業與資料治理</a><a class="tag" href="../../country/global/">國際</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/595.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/595.webp" alt="薩爾瓦多TLÁLOC整合衛星遙測與作物模型，規劃小農信貸風險評分" loading="lazy" referrerpolicy="no-referrer"></a><p>薩爾瓦多農業金融科技公司TLÁLOC於2025年成立，主要開發農場管理、作物生產分析及農業風險評估技術，嘗試改善中美洲小農缺乏經營紀錄與金融信用資料的問題。公司以衛星遙測、作物生長模型和農業氣候資料建立共用分析架構，讓不同應用服務可以使用同一套農地及生產資訊。</p><p>【以五套分析引擎整合農地生產條件】</p><p>中美洲部分咖啡小農缺乏完整的農場經營紀錄，金融機構難以掌握農地生產能力、收入穩定性及天然災害風險，增加農民取得貸款的困難。TLÁLOC以農地為資料分析單位，將不同來源的資訊整合至五套分析引擎。</p><p>Hunahpú負責處理衛星影像、植生指數及雷達資料，辨識可能出現生長逆境的作物區域；Ixbalanqué使用開源農業生產系統模擬模型APSIM，分析不同管理及環境條件下的生產情境。Chaac負責農業氣候與災害風險分析，Xibalbá處理水資源及地下環境相關資訊，Ek Chuah則整合前述分析結果，形成綜合風險評估。</p><p>以咖啡園為例，系統可整合海拔、土壤、水資源及周圍土地利用等條件，建立農地歷史紀錄，並提供栽培管理與資材投入的參考資訊。依公司介紹，分析架構使用超過十年的歷史資料，搭配數位分身（digital twin）回溯過去環境條件，並模擬未來約90天的變化。</p><p>【農場管理、AI栽培輔導與人才媒合共用資料】</p><p>TLÁLOC目前以三項產品作為商業化方向。AgriOS採訂閱制，服務農民、合作社及農企業，透過行動介面整合田間監測、警示、作業排程、工作指派、人員管理與生產追溯，也可依需求串接感測器及企業資源規劃系統（ERP）。</p><p>Agritutor AI是支援語音及影像的農業輔導工具，從七天的導入教學及首次種植開始，延伸至後續栽培週期。農民可個別使用，合作社或農業發展機構也能透過團體授權提供服務。其中AgLAS Finance模組著重協助農民準備未來信貸所需的資料。</p><p>第三項產品Talent則提供農業勞工、技術人員及農藝專業人員的工作與服務媒合。公司也正在建立土壤及田間管理專家的合作網絡，配合數位工具提供現地服務。</p><p>【農地風險評分作為銀行信貸審查參考】</p><p>TLÁLOC近期規劃整合農地生產條件、環境風險及可取得的經營紀錄，產出供農民提交銀行參考的風險評分。長期則希望進一步發展直接提供農業融資的服務。</p><p>目前仍缺乏銀行實際採用評分的規模、農民貸款核准率及借款後還款表現等資料。</p><p>【農業數位化同步增加資安需求】</p><p>隨著農場及食品企業導入連網設備、雲端資料平台及自動化管理工具，數位系統也成為資安管理的一部分。TLÁLOC新增Agri Security產品開發方向，希望利用AI代理程式執行資安監測與防禦，減少農業企業長時間配置專責人員的負擔。</p><p>公司目前正籌募15萬美元，推動既有產品商業化及後續資安服務開發。各項產品的技術能力與預期信貸效益，目前主要來自企業提供的資訊。</p><div class="src"><strong>原始資料來源</strong><br>原文標題：El Salvador’s TLÁLOC aims to build the standard for digital agriculture and cybersecurity in the Northern Triangle<br>原始網址：<a href="https://agfundernews.com/el-salvadors-tlaloc-aims-to-build-the-standard-for-digital-agriculture-and-cybersecurity-in-the-northern-triangle" target="_blank" rel="noopener nofollow">https://agfundernews.com/el-salvadors-tlaloc-aims-to-build-the-standard-for-digital-agriculture-and-cybersecurity-in-the-northern-triangle</a><br>發布日期：2026-11-26</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../576/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="595" data-ga-target-article-id="576" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/576.webp" width="1672" height="941" alt="靜岡市規劃以衛星影像與「森ノート」整合森林整備優先序，試驗尚待完成" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../576/" data-ga-event="related_article_click" data-ga-current-article-id="595" data-ga-target-article-id="576" data-ga-position="1" data-ga-relation-type="same_topic">靜岡市規劃以衛星影像與「森ノート」整合森林整備優先序，試驗尚待完成</a></h3><div class="meta"><span>發布日 2026-11-21</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../607/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="595" data-ga-target-article-id="607" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/607.webp" width="1672" height="941" alt="美國283公頃藍莓農場整合產銷資料，以Claude建立十年經營分析儀表板" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../607/" data-ga-event="related_article_click" data-ga-current-article-id="595" data-ga-target-article-id="607" data-ga-position="2" data-ga-relation-type="same_topic">美國283公頃藍莓農場整合產銷資料，以Claude建立十年經營分析儀表板</a></h3><div class="meta"><span>發布日 2026-11-28</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../596/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="595" data-ga-target-article-id="596" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/596.webp" width="1672" height="941" alt="Vertical Oceans以可移動養殖槽自動分養，規劃愛爾蘭800槽垂直養蝦場" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../596/" data-ga-event="related_article_click" data-ga-current-article-id="595" data-ga-target-article-id="596" data-ga-position="3" data-ga-relation-type="same_topic">Vertical Oceans以可移動養殖槽自動分養，規劃愛爾蘭800槽垂直養蝦場</a></h3><div class="meta"><span>發布日 2026-11-28</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../592/" data-ga-event="article_navigation_click" data-ga-current-article-id="595" data-ga-target-article-id="592" data-ga-direction="previous" title="食品供應鏈廢棄物微量元素回收技術與農業、食品及飼料應用"><span class="dir">← 上一篇</span><span class="ttl">食品供應鏈廢棄物微量元素回收技術與農業、食品及飼料應用</span></a><a class="next" href="../596/" data-ga-event="article_navigation_click" data-ga-current-article-id="595" data-ga-target-article-id="596" data-ga-direction="next" title="Vertical Oceans以可移動養殖槽自動分養，規劃愛爾蘭800槽垂直養蝦場"><span class="dir">下一篇 →</span><span class="ttl">Vertical Oceans以可移動養殖槽自動分養，規劃愛…</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>

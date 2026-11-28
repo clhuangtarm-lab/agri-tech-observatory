@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遙測結合生態模型估算海南島乾膠產量，區域驗證相對誤差降至16.62％｜農業科技觀測站</title>
+<meta name="description" content="中國科學院空天資訊創新研究院團隊將SOLARFLUX太陽輻射模型、CASA生態模型及產量轉換係數結合，以龍江農場53個樣區2022–2024年乾膠產量校正模型，再利用海南西部五個農場80個樣區的2009年資料進行區域驗證。校正後相對誤差由21.99％降至16.62％，校正前後R²均為0.95（取至小">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/588/">
+<meta property="og:title" content="遙測結合生態模型估算海南島乾膠產量，區域驗證相對誤差降至16.62％｜農業科技觀測站">
+<meta property="og:description" content="中國科學院空天資訊創新研究院團隊將SOLARFLUX太陽輻射模型、CASA生態模型及產量轉換係數結合，以龍江農場53個樣區2022–2024年乾膠產量校正模型，再利用海南西部五個農場80個樣區的2009年資料進行區域驗證。校正後相對誤差由21.99％降至16.62％，校正前後R²均為0.95（取至小">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/588/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/588.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "遙測結合生態模型估算海南島乾膠產量，區域驗證相對誤差降至16.62％", "description": "中國科學院空天資訊創新研究院團隊將SOLARFLUX太陽輻射模型、CASA生態模型及產量轉換係數結合，以龍江農場53個樣區2022–2024年乾膠產量校正模型，再利用海南西部五個農場80個樣區的2009年資料進行區域驗證。校正後相對誤差由21.99％降至16.62％，校正前後R²均為0.95（取至小數點後兩位），並據此建立海南全島2021–2025年的乾膠產量分布圖。", "datePublished": "2026-11-28", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/588/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/588.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>遙測結合生態模型估算海南島乾膠產量，區域驗證相對誤差降至16.62％</h1><div class="meta"><span>發布日 2026-11-28</span><span>原文語言：英文</span><span>來源機構：Phys.org 農業</span><a class="tag" href="../../topic/a/">智慧農業與資料治理</a><a class="tag" href="../../country/global/">國際</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/588.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/588.webp" alt="遙測結合生態模型估算海南島乾膠產量，區域驗證相對誤差降至16.62％" loading="lazy" referrerpolicy="no-referrer"></a><p>中國科學院空天資訊創新研究院廖靜娟團隊結合高解析度衛星遙測、氣象、地形及田間實測產量資料，建立海南島天然橡膠乾膠產量的空間估算方法。研究將太陽輻射、生態生產力與實際乾膠產量的轉換納入同一架構，經田間資料校正後，區域驗證的相對誤差由21.99％降至16.62％，並應用於海南島2021–2025年的乾膠產量估算。</p><p>【以地形與衛星資料估算植被生產力】</p><p>海南島是中國主要天然橡膠生產區之一，膠園面積廣、分布及經營條件不同，單靠人工調查與產量採樣，難以持續掌握全島的空間差異。以統計模型進行產量推估，需要足夠的田間實測資料；生態模型則可納入光合作用等生理過程，但固定參數所估算的生產潛力，與受到栽培管理、病蟲害及環境逆境影響的實際產量仍有差距。</p><p>研究先使用SOLARFLUX模型與數值高程模型，估算地形條件下的太陽輻射及光合作用有效輻射（PAR），再將衛星及氣象資料納入CASA（Carnegie–Ames–Stanford Approach）生態模型，推算植被淨初級生產力（NPP）。NPP反映植被扣除自身呼吸消耗後累積的生物生產量，團隊另建立產量轉換係數，將模型所估算的生產力轉換為乾膠產量。</p><p>【53個樣區校正模型，另用80個樣區驗證】</p><p>研究團隊使用網格搜尋法（grid search），調整CASA模型的地表反射率相關參數（LRP）與產量轉換係數，選擇均方根誤差（RMSE）最低的參數組合。校正資料來自海南龍江農場53個樣區於2022–2024年的實測產量，區域尺度驗證則使用海南西部普光、保倫、福報、公愛及紅泉五個農場於2009年調查的80個樣區資料，並採用該年度Landsat 7衛星影像進行估算。</p><p>【區域驗證相對誤差由21.99％降至16.62％】</p><p>使用海南西部五個農場80個樣區的2009年調查資料進行區域驗證，模型校正後，相對誤差由21.99％降至16.62％，均方根誤差（RMSE）由1,736.29公斤降至668.69公斤，每公頃RMSE由308.26公斤降至258.22公斤。論文圖3所呈現的校正前後R²均為0.95（取至小數點後兩位），模型校正的主要改善是降低產量估算誤差。</p><p>【建立2021–2025年全島產量分布圖】</p><p>研究將校正後的模型應用於海南全島，估算2021–2025年的乾膠產量。模型結果顯示，全島總產量在2021至2023年間逐年下降，2024年明顯回升；不同區域的產量水準差異相對有限，但膠園分布型態不同，北部及西北部多為連續集中分布，中南部則較分散。</p><p>這套方法可利用有限的田間資料建立大範圍產量分布資訊，協助膠園管理及區域產業評估。研究的區域驗證資料與全島估算年份不同，後續若增加近期、不同經營條件的膠園實測資料，將有助於檢驗模型在不同年度與區域的適用性。</p><p>資料來源： Jing, R. 等（2026），Estimation of rubber yield on Hainan Island, China using multi-source data during 2021-2025，International Journal of Digital Earth，https://doi.org/10.1080/17538947.2026.2750730（區域驗證數據見論文圖3）；中國科學院研究公告，https://english.cas.cn/newsroom/research-news/202611/t20261126_1220920.shtml</p><div class="src"><strong>原始資料來源</strong><br>原文標題：Remote sensing maps rubber yields on Hainan Island<br>原始網址：<a href="https://phys.org/news/2026-11-remote-rubber-yields-hainan-island.html" target="_blank" rel="noopener nofollow">https://phys.org/news/2026-11-remote-rubber-yields-hainan-island.html</a><br>發布日期：2026-11-27</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../595/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="588" data-ga-target-article-id="595" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/595.webp" width="1672" height="941" alt="薩爾瓦多TLÁLOC整合衛星遙測與作物模型，規劃小農信貸風險評分" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../595/" data-ga-event="related_article_click" data-ga-current-article-id="588" data-ga-target-article-id="595" data-ga-position="1" data-ga-relation-type="same_topic">薩爾瓦多TLÁLOC整合衛星遙測與作物模型，規劃小農信貸風險評分</a></h3><div class="meta"><span>發布日 2026-11-28</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../591/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="588" data-ga-target-article-id="591" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/591.webp" width="1672" height="941" alt="蜂蜜花粉自動分析平均量測8至9分鐘，最佳模型與單花蜜鏡檢結果R²達0.98" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../591/" data-ga-event="related_article_click" data-ga-current-article-id="588" data-ga-target-article-id="591" data-ga-position="2" data-ga-relation-type="same_topic">蜂蜜花粉自動分析平均量測8至9分鐘，最佳模型與單花蜜鏡檢結果R²達0.98</a></h3><div class="meta"><span>發布日 2026-11-28</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../607/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="588" data-ga-target-article-id="607" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/607.webp" width="1672" height="941" alt="美國283公頃藍莓農場整合產銷資料，以Claude建立十年經營分析儀表板" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../607/" data-ga-event="related_article_click" data-ga-current-article-id="588" data-ga-target-article-id="607" data-ga-position="3" data-ga-relation-type="same_topic">美國283公頃藍莓農場整合產銷資料，以Claude建立十年經營分析儀表板</a></h3><div class="meta"><span>發布日 2026-11-28</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../585/" data-ga-event="article_navigation_click" data-ga-current-article-id="588" data-ga-target-article-id="585" data-ga-direction="previous" title="日本林野廳整理多類智慧林業機具，從遠端伐木、自動集材延伸到植栽與下刈"><span class="dir">← 上一篇</span><span class="ttl">日本林野廳整理多類智慧林業機具，從遠端伐木、自動集材延伸到植…</span></a><a class="next" href="../589/" data-ga-event="article_navigation_click" data-ga-current-article-id="588" data-ga-target-article-id="589" data-ga-direction="next" title="非洲玉米獨腳金危害年損估計10.4億美元，5.8％受害區集中半數損失"><span class="dir">下一篇 →</span><span class="ttl">非洲玉米獨腳金危害年損估計10.4億美元，5.8％受害區集中…</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>
