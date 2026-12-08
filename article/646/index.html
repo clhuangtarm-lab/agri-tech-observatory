@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIMMYT結合設計方法與大型語言模型，將農民需求轉化為作物育種概念｜農業科技觀測站</title>
+<meta name="description" content="國際玉米小麥改良中心（CIMMYT）主導的CropConcept計畫，結合問題框架建構（Frame Creation）、大型語言模型（LLM）及利害關係人參與，開發作物產品概念設計流程。研究團隊透過文獻與市場需求整理、價值衝突分析、跨領域框架探索、育種專家評估，以及農民與產業鏈參與者驗證，形成候選品">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/646/">
+<meta property="og:title" content="CIMMYT結合設計方法與大型語言模型，將農民需求轉化為作物育種概念｜農業科技觀測站">
+<meta property="og:description" content="國際玉米小麥改良中心（CIMMYT）主導的CropConcept計畫，結合問題框架建構（Frame Creation）、大型語言模型（LLM）及利害關係人參與，開發作物產品概念設計流程。研究團隊透過文獻與市場需求整理、價值衝突分析、跨領域框架探索、育種專家評估，以及農民與產業鏈參與者驗證，形成候選品">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/646/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/646.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CIMMYT結合設計方法與大型語言模型，將農民需求轉化為作物育種概念", "description": "國際玉米小麥改良中心（CIMMYT）主導的CropConcept計畫，結合問題框架建構（Frame Creation）、大型語言模型（LLM）及利害關係人參與，開發作物產品概念設計流程。研究團隊透過文獻與市場需求整理、價值衝突分析、跨領域框架探索、育種專家評估，以及農民與產業鏈參與者驗證，形成候選品種概念。計畫已完成初步方法架構，後續將利用影片進行農民需求測試，並銜接模型分析及基因編輯研究，目標提", "datePublished": "2026-12-08", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/646/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/646.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>CIMMYT結合設計方法與大型語言模型，將農民需求轉化為作物育種概念</h1><div class="meta"><span>發布日 2026-12-08</span><span>原文語言：英文</span><span>來源機構：CIMMYT 國際玉米小麥改良中心</span><a class="tag" href="../../topic/a/">智慧農業與資料治理</a><a class="tag" href="../../country/global/">國際</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/646.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/646.webp" alt="CIMMYT結合設計方法與大型語言模型，將農民需求轉化為作物育種概念" loading="lazy" referrerpolicy="no-referrer"></a><p>國際玉米小麥改良中心（CIMMYT）主導的CropConcept研究計畫，探索如何將市場資訊、農民需求、設計方法及大型語言模型整合作物育種前期規劃，協助育種人員辨識值得投入研發資源的品種開發方向。</p><p>研究團隊近期於比利時根特大學舉行兩天工作坊，參與單位包括CIMMYT Academy、根特大學、生物多樣性國際中心與國際熱帶農業中心聯盟，以及荷蘭蒂爾堡大學Zero Hunger Lab，共同建立一套作物產品概念設計的初步流程。</p><p>【從既有品種性狀清單，擴大至農民的實際生產需求】</p><p>多重基因編輯等技術使育種人員能同時調整多個基因，增加新品種開發的選擇。育種計畫如何決定需要改善的性狀，以及新品種能否配合農民栽培條件及市場需求，則涉及不同於基因編輯操作的前期研究工作。</p><p>農民選擇作物品種時，除了產量與抗逆境能力，也受到勞動力、種苗取得、資材供應、加工需求、產品價格及整體農場作物配置影響。若育種目標僅依既有性狀清單設定，可能無法充分反映農民及產業鏈參與者真正需要解決的問題。</p><p>CropConcept採用原先應用於公共空間及公共服務設計的問題框架建構方法（Frame Creation），從問題涉及的不同參與者、使用情境及價值需求重新理解育種問題，再探索可能的品種開發方向。</p><p>【利用大型語言模型整理背景資料及既有解決方式】</p><p>工作坊先選擇研究團隊熟悉的博士生指導制度作為測試案例，使參與者能集中檢視方法本身，而不受特定作物育種知識限制。</p><p>流程首先須界定問題，整理過去在地方及國際上曾採用的解決方式、相關文獻與制度背景。研究團隊規劃利用大型語言模型整合資料，形成利害關係人背景摘要，並建立以來源資料為基礎的虛擬人物訪談內容及事實資料附件，供後續分析使用。這些虛擬人物資料主要協助探索可能的觀點，後續仍須透過實際利害關係人參與確認需求。</p><p>【辨識價值衝突，從其他領域探索新的問題框架】</p><p>第二階段分析問題涉及的角色、制度與價值衝突，並將參與者提出的觀點歸納為共同主題。例如，博士生指導者同時具有學術專家與研究工作管理者的角色，可能面臨學術培育、工作進度、學生自主性及研究成果等不同責任。</p><p>工作坊發現，從已整理的共同價值進一步形成新的問題框架，是較具難度的環節。研究團隊因此利用大型語言模型，搜尋其他同樣重視安全、專業認同或學習成長等價值的領域，從飛航安全文化、技藝師徒制度及醫師住院訓練制度等情境取得不同觀點，再討論這些制度如何處理專業學習、工作責任及風險管理。</p><p>這項測試的目的，是確認跨領域概念能否協助研究團隊重新理解既有問題，建立日後應用於品種開發的分析流程。</p><p>【形成候選作物產品概念，納入完整產業鏈條件】</p><p>應用於農業育種時，研究團隊將由育種專家檢視形成的問題框架，評估其與作物性狀、栽培環境及產業需求的關聯，再結合大型語言模型提出候選產品概念。</p><p>每項產品概念除了描述假設中的品種性狀，也須說明其發揮價值所需的配套，例如種苗供應方式、農場栽培配置、加工條件及產品流通安排。研究人員可先將候選概念提供農民、加工業者、消費者及其他產業鏈參與者評估，再選擇較符合實際需求的方向進行後續驗證。</p><p>不同參與者對新品種的需求也可能存在差異。例如育種人員可能重視單一作物的單位面積產量，農民則可能更關心同一農地配置多種作物後的整體生產收益。CropConcept將這些價值差異納入問題分析，使育種團隊能探索原先未納入品種目標的需求。</p><p>【採用沙漏式參與架構，兼顧需求廣度與技術專業】</p><p>工作坊也檢視不同階段應邀請哪些參與者。若從問題分析至技術概念形成均由相同成員完成，可能限制研究過程納入的觀點及專業範圍。</p><p>研究團隊因此提出沙漏式參與架構：前期邀請較廣泛的利害關係人，共同分析需求、產業環境及問題涉及的角色；中期由較小規模的育種及設計專家團隊進行框架建構與候選概念設計，並利用大型語言模型提供資料整理及構想探索的支援；後期再擴大農民、加工業者、消費者等參與範圍，檢視候選概念的需求程度及實際可行性。</p><p>【由方法原型進入作物概念測試】</p><p>根特大學工作坊已完成初步方法架構，逐階段定義所需輸入資料、執行活動及預期產出。CropConcept後續規劃以影片向農民呈現不同作物產品概念，蒐集農民對性狀、栽培方式及應用情境的意見，再銜接模型分析與基因編輯研究。</p><p>計畫設定至少提出10項新作物產品概念的目標。研究團隊成員Pauline Muindi也將透過博士研究，將框架建構方法整理為實務操作手冊，提供其他育種團隊或研究主持人使用。</p><p>研究方法及相關資料規劃依FAIR原則公開，包括提高資料的可搜尋性（Findable）、可取得性（Accessible）、互通性（Interoperable）及再利用性（Reusable）。目前完成的是概念設計流程原型，尚待實際應用於不同作物及地區，評估其辨識農民需求及形成育種方向的能力。</p><div class="src"><strong>原始資料來源</strong><br>原文標題：Researchers use design methods and AI to rethink how new crop varieties are imagined<br>原始網址：<a href="https://www.cimmyt.org/blogs/researchers-use-design-methods-and-ai-to-rethink-how-new-crop-varieties-are-imagined/" target="_blank" rel="noopener nofollow">https://www.cimmyt.org/blogs/researchers-use-design-methods-and-ai-to-rethink-how-new-crop-varieties-are-imagined/</a><br>發布日期：2026-12-02</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../612/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="646" data-ga-target-article-id="612" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/612.webp" width="1672" height="941" alt="近紅外光譜結合AI辨識食品脂質轉移蛋白過敏原，模型準確率達87％" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../612/" data-ga-event="related_article_click" data-ga-current-article-id="646" data-ga-target-article-id="612" data-ga-position="1" data-ga-relation-type="same_topic">近紅外光譜結合AI辨識食品脂質轉移蛋白過敏原，模型準確率達87％</a></h3><div class="meta"><span>發布日 2026-12-08</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../616/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="646" data-ga-target-article-id="616" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/616.webp" width="1672" height="941" alt="LivestockDoc以AI輔助家畜健康評估、照護紀錄及獸醫溝通" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../616/" data-ga-event="related_article_click" data-ga-current-article-id="646" data-ga-target-article-id="616" data-ga-position="2" data-ga-relation-type="same_topic">LivestockDoc以AI輔助家畜健康評估、照護紀錄及獸醫溝通</a></h3><div class="meta"><span>發布日 2026-12-08</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../640/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="646" data-ga-target-article-id="640" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/640.webp" width="1672" height="941" alt="日本認定7項智慧農業技術開發供給計畫，設定省工與附加價值改善目標" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../640/" data-ga-event="related_article_click" data-ga-current-article-id="646" data-ga-target-article-id="640" data-ga-position="3" data-ga-relation-type="same_topic">日本認定7項智慧農業技術開發供給計畫，設定省工與附加價值改善目標</a></h3><div class="meta"><span>發布日 2026-12-08</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../645/" data-ga-event="article_navigation_click" data-ga-current-article-id="646" data-ga-target-article-id="645" data-ga-direction="previous" title="印度長期保育農業試驗改善水稻倒伏及資材利用，特定栽培組合節水最高達85％"><span class="dir">← 上一篇</span><span class="ttl">印度長期保育農業試驗改善水稻倒伏及資材利用，特定栽培組合節水…</span></a><span class="spacer"></span></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>

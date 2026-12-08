@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>近紅外光譜結合AI辨識食品脂質轉移蛋白過敏原，模型準確率達87％｜農業科技觀測站</title>
+<meta name="description" content="西班牙德烏斯托大學smartJAN計畫將近紅外光譜、訊號處理及人工智慧結合，開發植物脂質轉移蛋白（LTP）過敏原檢測原型。2025年發表的研究以900～1,700奈米光譜資料建立分類模型，深度神經網路於測試資料中的準確率為87％、F1分數為89.91％，120筆陽性資料中有4筆誤判為陰性。2026年">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/612/">
+<meta property="og:title" content="近紅外光譜結合AI辨識食品脂質轉移蛋白過敏原，模型準確率達87％｜農業科技觀測站">
+<meta property="og:description" content="西班牙德烏斯托大學smartJAN計畫將近紅外光譜、訊號處理及人工智慧結合，開發植物脂質轉移蛋白（LTP）過敏原檢測原型。2025年發表的研究以900～1,700奈米光譜資料建立分類模型，深度神經網路於測試資料中的準確率為87％、F1分數為89.91％，120筆陽性資料中有4筆誤判為陰性。2026年">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/612/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/612.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "近紅外光譜結合AI辨識食品脂質轉移蛋白過敏原，模型準確率達87％", "description": "西班牙德烏斯托大學smartJAN計畫將近紅外光譜、訊號處理及人工智慧結合，開發植物脂質轉移蛋白（LTP）過敏原檢測原型。2025年發表的研究以900～1,700奈米光譜資料建立分類模型，深度神經網路於測試資料中的準確率為87％、F1分數為89.91％，120筆陽性資料中有4筆誤判為陰性。2026年研究團隊完成具操作功能的原型，規劃應用於食品加工、流通及團體膳食品質管理。", "datePublished": "2026-12-08", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/612/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/612.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>近紅外光譜結合AI辨識食品脂質轉移蛋白過敏原，模型準確率達87％</h1><div class="meta"><span>發布日 2026-12-08</span><span>原文語言：英文</span><span>來源機構：Phys.org 農業</span><a class="tag" href="../../topic/a/">智慧農業與資料治理</a><a class="tag" href="../../country/global/">國際</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/612.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/612.webp" alt="近紅外光譜結合AI辨識食品脂質轉移蛋白過敏原，模型準確率達87％" loading="lazy" referrerpolicy="no-referrer"></a><p>西班牙德烏斯托大學eVIDA研究團隊與Kernet及Fundación Miranda合作，透過smartJAN計畫開發結合近紅外光譜及人工智慧的食品過敏原檢測設備。研究聚焦植物非特異性脂質轉移蛋白（non-specific Lipid Transfer Proteins，nsLTPs），包括主要存在於桃子果皮的Pru p 3，以及花生中的Ara h 9，這類蛋白質具有較高穩定性，部分過敏患者接觸後可能出現嚴重過敏反應，也是地中海地區重要的食物過敏原。</p><p>【利用近紅外光譜取得食品組成特徵】</p><p>現有過敏原檢測可利用酵素連結免疫吸附分析法（ELISA）及免疫轉漬法等技術，但通常涉及樣本前處理及實驗室分析。smartJAN計畫希望利用近紅外光譜（NIRS）量測食品對不同波長光線的反射及吸收程度，建立可由AI快速分析的光譜特徵。</p><p>2025年發表的研究使用FLAME-NIR+微型光譜儀，搭配非冷卻式銦鎵砷（InGaAs）陣列偵測器，量測範圍約900～1,700奈米。漫反射探頭整合鹵素光源與光學元件，以光纖連接光譜儀，量測前利用標準反射材料Spectralon及暗光譜進行校正，再透過OceanView軟體取得反射與吸收資料。</p><p>【建立具有過敏原分類標籤的食品光譜資料庫】</p><p>研究人員將不同食品分切、編號及個別稱重，處理不同食品時清潔工作區及更換或清潔器具，避免前一樣本殘留影響光譜量測。每次將樣本置於量測位置後，先等待約10秒使系統穩定，再於三個位置分別取得吸收光譜及反射光譜，每個樣本共取得六筆量測資料。</p><p>食品樣本的分類標籤依其物種鑑定結果，對照AllergenOnline、世界衛生組織與國際免疫學會聯盟（WHO/IUIS）的過敏原命名資料庫及相關文獻建立。具有明確nsLTP紀錄的食品歸為陽性，未有已知或確認紀錄者歸為陰性，分類不明確的食品則予以排除。</p><p>論文報告資料庫包含4,050筆陰性資料及3,240筆陽性資料，分別約占55.5％及44.4％。研究團隊使用Python程式整理原始光譜檔案，合併為CSV資料庫，處理缺漏值、重複資料及格式差異，再利用Z-score標準化調整各波長光譜變數的數值尺度。</p><p>【比較傳統機器學習與深度神經網路】</p><p>研究團隊比較邏輯斯迴歸、決策樹、伯努利樸素貝氏分類器、支援向量機（SVM）、XGBoost及深度神經網路（DNN）等分類方法。部分較簡單的模型在訓練及驗證過程出現過度擬合或分類能力不足的情形，SVM及XGBoost具有較佳表現，但仍受到資料規模及模型參數調校時間限制。</p><p>最終採用的深度神經網路結合Dropout及L2正則化等方法降低過度擬合，並以保留的測試資料評估分類能力。模型準確率為87％，F1分數為89.91％。依論文圖4的分類結果，120筆標記為陽性的測試資料中，116筆正確辨識、4筆誤判為陰性，偽陰性率約3.3％。</p><p>由於本研究主要依食品種類及既有過敏原資料建立分類標籤，模型目前尚未具備定量測定特定蛋白質濃度的能力。食品水分、質地及其他有機成分也可能影響光譜訊號，研究團隊規劃利用重組蛋白質製備Pru p 3標準參考材料，進一步確認光譜特徵及提高模型專一性。</p><p>【由研究模型進入食品產業檢測原型】</p><p>德烏斯托大學於2026年11月公布smartJAN計畫已完成具操作功能的檢測原型，主要開發方向為食品加工業、流通業及團體膳食供應單位的品質管理。</p><p>研究團隊先前也曾探索近紅外光譜及AI應用於麩質與肉品細菌檢測的可行性，後續希望擴大至其他食品安全檢測對象。合作單位Fundación Miranda則關注65歲以上族群的膳食安全及特殊飲食需求。</p><p>目前原型進入可靠性驗證與商業化評估階段，後續須確認不同食品基質、實際污染情境及作業環境下的檢測能力，才能將快速光譜篩檢納入既有食品安全檢驗流程。</p><p>資料來源：<br>Rodriguez-Alonso, A., Del Barrio, I., Bernardo-Seisdedos, G., Osa-Sanchez, A., &amp; Garcia-Zapirain, B. (2025). Novel Artificial Intelligence Approach For nsLTP Early Detection Using NIRs Data. Food Analytical Methods, 18, 2331–2343.<br>https://doi.org/10.1007/s12161-025-02851-6</p><div class="src"><strong>原始資料來源</strong><br>原文標題：Researchers explore the use of AI and smart sensors to improve food safety quickly, affordably<br>原始網址：<a href="https://phys.org/news/2026-11-explore-ai-smart-sensors-food.html" target="_blank" rel="noopener nofollow">https://phys.org/news/2026-11-explore-ai-smart-sensors-food.html</a><br>發布日期：2026-11-27</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../616/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="612" data-ga-target-article-id="616" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/616.webp" width="1672" height="941" alt="LivestockDoc以AI輔助家畜健康評估、照護紀錄及獸醫溝通" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../616/" data-ga-event="related_article_click" data-ga-current-article-id="612" data-ga-target-article-id="616" data-ga-position="1" data-ga-relation-type="same_topic">LivestockDoc以AI輔助家畜健康評估、照護紀錄及獸醫溝通</a></h3><div class="meta"><span>發布日 2026-12-08</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../646/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="612" data-ga-target-article-id="646" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/646.webp" width="1672" height="941" alt="CIMMYT結合設計方法與大型語言模型，將農民需求轉化為作物育種概念" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../646/" data-ga-event="related_article_click" data-ga-current-article-id="612" data-ga-target-article-id="646" data-ga-position="2" data-ga-relation-type="same_topic">CIMMYT結合設計方法與大型語言模型，將農民需求轉化為作物育種概念</a></h3><div class="meta"><span>發布日 2026-12-08</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../633/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="612" data-ga-target-article-id="633" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/633.webp" width="1672" height="941" alt="日本AGRIHUB以AI辨識手寫農藥紀錄，自動比對農藥使用基準" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../633/" data-ga-event="related_article_click" data-ga-current-article-id="612" data-ga-target-article-id="633" data-ga-position="3" data-ga-relation-type="same_topic">日本AGRIHUB以AI辨識手寫農藥紀錄，自動比對農藥使用基準</a></h3><div class="meta"><span>發布日 2026-12-08</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../610/" data-ga-event="article_navigation_click" data-ga-current-article-id="612" data-ga-target-article-id="610" data-ga-direction="previous" title="印度河流域灌溉擴張與氣候溼潤化共同加劇洪水風險"><span class="dir">← 上一篇</span><span class="ttl">印度河流域灌溉擴張與氣候溼潤化共同加劇洪水風險</span></a><a class="next" href="../613/" data-ga-event="article_navigation_click" data-ga-current-article-id="612" data-ga-target-article-id="613" data-ga-direction="next" title="土壤健康技術的推廣，須兼顧農民淨收益與投資回收時間"><span class="dir">下一篇 →</span><span class="ttl">土壤健康技術的推廣，須兼顧農民淨收益與投資回收時間</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>
