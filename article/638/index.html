@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本242處大豆田調查顯示，開花後高溫少雨亦提高黑根腐病風險｜農業科技觀測站</title>
+<meta name="description" content="日本農研機構分析秋田縣、福島縣及新潟縣242處大豆生產田區的病害、栽培及氣象資料，發現除既有病害發生紀錄、早播等栽培因子外，7月營養生長期降雨量超過200毫米亦與較高田間發病株率相關。狀態空間貝葉斯時間序列分析顯示，8月開花後平均氣溫超過26°C或月降雨量低於100毫米時，田間發病株率超過60％的可">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/638/">
+<meta property="og:title" content="日本242處大豆田調查顯示，開花後高溫少雨亦提高黑根腐病風險｜農業科技觀測站">
+<meta property="og:description" content="日本農研機構分析秋田縣、福島縣及新潟縣242處大豆生產田區的病害、栽培及氣象資料，發現除既有病害發生紀錄、早播等栽培因子外，7月營養生長期降雨量超過200毫米亦與較高田間發病株率相關。狀態空間貝葉斯時間序列分析顯示，8月開花後平均氣溫超過26°C或月降雨量低於100毫米時，田間發病株率超過60％的可">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/638/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/638.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "日本242處大豆田調查顯示，開花後高溫少雨亦提高黑根腐病風險", "description": "日本農研機構分析秋田縣、福島縣及新潟縣242處大豆生產田區的病害、栽培及氣象資料，發現除既有病害發生紀錄、早播等栽培因子外，7月營養生長期降雨量超過200毫米亦與較高田間發病株率相關。狀態空間貝葉斯時間序列分析顯示，8月開花後平均氣溫超過26°C或月降雨量低於100毫米時，田間發病株率超過60％的可能性提高。研究成果可用於改善病害預測，並作為開發高溫及乾旱條件下栽培防治技術的依據。", "datePublished": "2026-12-08", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/638/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/638.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>日本242處大豆田調查顯示，開花後高溫少雨亦提高黑根腐病風險</h1><div class="meta"><span>發布日 2026-12-08</span><span>原文語言：日文</span><span>來源機構：農研機構（NARO）新聞稿</span><a class="tag" href="../../topic/i/">栽培管理</a><a class="tag" href="../../country/japan/">日本</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/638.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/638.webp" alt="日本242處大豆田調查顯示，開花後高溫少雨亦提高黑根腐病風險" loading="lazy" referrerpolicy="no-referrer"></a><p>日本農業・食品產業技術總合研究機構（農研機構，NARO）分析東北及北陸地區242處大豆生產田區的黑根腐病發生情形，發現開花後高溫與少雨也可能提高病害風險。過去大豆黑根腐病防治多著重生育期間降雨過多及排水問題，此次研究將大豆不同生育階段的氣候及栽培管理條件納入分析，相關成果發表於《Phytopathology》。</p><p>【黑根腐病已於日本40個道府縣發生】</p><p>大豆黑根腐病（Red Crown Rot，RCR）由土壤中的絲狀真菌 Calonectria ilicicola 引起，病原菌侵染根部後造成腐敗，嚴重時可導致全株枯死，並降低大豆產量與種子品質。病原菌在大豆整個生育期間均可能侵染根部，田間症狀則多於開花後逐漸明顯。</p><p>日本目前已有40個道府縣通報黑根腐病發生，尤其東北及北陸地區較受關注，部分病害頻繁發生地區的調查田區均曾觀察到病害。依既有研究，田間發病株率超過60％時，大豆產量約減少三成，是影響日本大豆生產力的重要病害之一。</p><p>過去已針對栽培前土壤燻蒸、土壤消毒及生育期間藥劑施用等防治方法進行研究，但病原菌可長期存活於土壤，防治成本也限制相關技術的實際應用。日本目前缺乏具有充分防治效益的登記農藥及實用抗病品種，主要依田區歷史發病紀錄及栽培條件，採取改善排水、延後播種等栽培防治措施。</p><p>【依大豆生育階段分析田區氣象與栽培條件】</p><p>以往研究多以整個生育期間的氣象條件分析黑根腐病發生風險，較少區分從播種至病害症狀出現期間，不同生育階段的影響。農研機構因此整合秋田縣、福島縣及新潟縣242處實際生產田區的發病株率、過去發病紀錄、連作年數、播種日期、中耕培土次數及每月氣溫與降雨資料。</p><p>研究人員採用狀態空間貝葉斯時間序列分析（state-space Bayesian time-series analysis），使用2010–2012年及2015–2018年的調查資料，依當地大豆生育進程，將資料區分為田區歷史條件、6月生育初期、7月營養生長期及8月開花後的生殖生長期（R1–R5），評估各階段氣象及栽培因子對最終發病程度的影響。</p><p>分析結果確認，田區既有病害發生紀錄、較早播種、中耕培土次數增加及7月營養生長期月降雨量超過200毫米等條件，均與較高田間發病株率相關。研究也辨識出開花後高溫及少雨的影響，擴充原先以降雨過多為主的病害風險評估方式。</p><p>【8月均溫超過26°C或降雨低於100毫米，重度發病風險提高】</p><p>模型分析顯示，在日本東北及北陸調查地區，8月大豆進入開花後生育階段，若平均氣溫超過26°C，或當月降雨量低於100毫米，田間發病株率超過60％的可能性提高。不同生育階段的氣象條件因此須分別考量，不能僅以整個生育期間的累計降雨量判斷發病風險。</p><p>高溫及乾旱過去已知可能增加大豆生理障礙，本次分析進一步顯示，這些環境條件也與開花後黑根腐病的發生程度有關。</p><p>【將高溫與乾旱條件納入栽培防治及病害預測】</p><p>日本農研機構將利用本次分析結果，整合田區歷史資料、氣象資訊及栽培管理方式，開發更精細的黑根腐病發生預測技術。管理人員可依不同田區的風險因子及影響程度，評估排水、播種期調整等栽培措施的配置。</p><p>針對近年夏季高溫及少雨問題，研究團隊也規劃利用大豆灌溉支援系統及耐高溫、耐乾旱品種等技術，探索新的栽培防治方式。灌溉措施能否降低實際發病株率，以及適當供水時機與水量，仍須透過後續栽培試驗確認。</p><p>資料來源：<br>Ochi, S., Kishi, S., Kawaguchi, A., &amp; Akamatsu, H. (2026). Meteorological and Agronomic Factors Analysis on the Field-Level Incidence of Red Crown Rot of Soybean. Phytopathology, 116, 1405–1413.<br>https://doi.org/10.1094/PHYTO-06-25-0207-R</p><div class="src"><strong>原始資料來源</strong><br>原文標題：(研究成果)夏の高温や少雨がダイズ黒根腐病の発生を助長することを解明 - 発生予測に基づくダイズの栽培管理の改善に向けて -<br>原始網址：<a href="https://www.naro.go.jp/publicity_report/press/laboratory/nipp/178464.html" target="_blank" rel="noopener nofollow">https://www.naro.go.jp/publicity_report/press/laboratory/nipp/178464.html</a><br>發布日期：</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../624/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="638" data-ga-target-article-id="624" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/624.webp" width="1672" height="941" alt="桃樹冬季修剪：辨識一年生結果枝，改善樹冠採光及更新結果部位" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../624/" data-ga-event="related_article_click" data-ga-current-article-id="638" data-ga-target-article-id="624" data-ga-position="1" data-ga-relation-type="same_topic">桃樹冬季修剪：辨識一年生結果枝，改善樹冠採光及更新結果部位</a></h3><div class="meta"><span>發布日 2026-12-08</span></div><div><a class="tag" href="../../topic/i/">栽培管理</a></div></div><div class="rcard"><a class="rthumb" href="../525/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="638" data-ga-target-article-id="525" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/525.webp" width="1672" height="941" alt="果樹修剪常見八類失誤：枝領、三段切與芽位決定傷口及新梢方向" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../525/" data-ga-event="related_article_click" data-ga-current-article-id="638" data-ga-target-article-id="525" data-ga-position="2" data-ga-relation-type="same_topic">果樹修剪常見八類失誤：枝領、三段切與芽位決定傷口及新梢方向</a></h3><div class="meta"><span>發布日 2026-11-15</span></div><div><a class="tag" href="../../topic/i/">栽培管理</a></div></div><div class="rcard"><a class="rthumb" href="../523/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="638" data-ga-target-article-id="523" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/523.webp" width="1672" height="941" alt="芒果播種後17天可進行種子接，果樹嫁接依砧木生育階段調整方法" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../523/" data-ga-event="related_article_click" data-ga-current-article-id="638" data-ga-target-article-id="523" data-ga-position="3" data-ga-relation-type="same_topic">芒果播種後17天可進行種子接，果樹嫁接依砧木生育階段調整方法</a></h3><div class="meta"><span>發布日 2026-11-15</span></div><div><a class="tag" href="../../topic/i/">栽培管理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../637/" data-ga-event="article_navigation_click" data-ga-current-article-id="638" data-ga-target-article-id="637" data-ga-direction="previous" title="日本EQUES獲選AI農村實裝計畫，開發家畜防疫電子台帳與紀錄檢核系統"><span class="dir">← 上一篇</span><span class="ttl">日本EQUES獲選AI農村實裝計畫，開發家畜防疫電子台帳與紀…</span></a><a class="next" href="../639/" data-ga-event="article_navigation_click" data-ga-current-article-id="638" data-ga-target-article-id="639" data-ga-direction="next" title="日本第13屆農山漁村優良案例遴選30案，涵蓋生產技術、產業加值及地方活化"><span class="dir">下一篇 →</span><span class="ttl">日本第13屆農山漁村優良案例遴選30案，涵蓋生產技術、產業加…</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>
