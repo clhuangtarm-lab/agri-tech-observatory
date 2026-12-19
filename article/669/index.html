@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>果樹採收機器人以柔性中空手臂剪果梗，省去反覆移臂放果的作業｜農業科技觀測站</title>
+<meta name="description" content="以色列Picker AgRobotics開發Snip-N-Roll採收機構，以柔性中空手臂穿過樹冠枝葉、剪斷果梗，使果實沿手臂內部滾入採收箱，省去傳統機械臂逐果夾取、收回及放果的動作。設備搭載電腦視覺，並以單株果樹為單位記錄採收情形。目前已在以色列果園測試四代原型，首項作物為酪梨，預定2027年開始">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/669/">
+<meta property="og:title" content="果樹採收機器人以柔性中空手臂剪果梗，省去反覆移臂放果的作業｜農業科技觀測站">
+<meta property="og:description" content="以色列Picker AgRobotics開發Snip-N-Roll採收機構，以柔性中空手臂穿過樹冠枝葉、剪斷果梗，使果實沿手臂內部滾入採收箱，省去傳統機械臂逐果夾取、收回及放果的動作。設備搭載電腦視覺，並以單株果樹為單位記錄採收情形。目前已在以色列果園測試四代原型，首項作物為酪梨，預定2027年開始">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/669/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/669.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "果樹採收機器人以柔性中空手臂剪果梗，省去反覆移臂放果的作業", "description": "以色列Picker AgRobotics開發Snip-N-Roll採收機構，以柔性中空手臂穿過樹冠枝葉、剪斷果梗，使果實沿手臂內部滾入採收箱，省去傳統機械臂逐果夾取、收回及放果的動作。設備搭載電腦視覺，並以單株果樹為單位記錄採收情形。目前已在以色列果園測試四代原型，首項作物為酪梨，預定2027年開始客戶試驗。", "datePublished": "2026-12-19", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/669/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/669.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>果樹採收機器人以柔性中空手臂剪果梗，省去反覆移臂放果的作業</h1><div class="meta"><span>發布日 2026-12-19</span><span>原文語言：英文</span><span>來源機構：Future Farming</span><a class="tag" href="../../topic/a/">智慧農業與資料治理</a><a class="tag" href="../../country/netherlands/">荷蘭</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/669.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/669.webp" alt="果樹採收機器人以柔性中空手臂剪果梗，省去反覆移臂放果的作業" loading="lazy" referrerpolicy="no-referrer"></a><p>以色列農業機器人新創公司Picker AgRobotics開發不同於傳統夾爪式採收機器人的果實採收機構，利用柔性中空手臂穿過果樹枝葉，剪斷果梗後，讓果實直接沿手臂內部滾入採收箱。這項技術稱為Snip-N-Roll（剪切與滾送），主要針對果樹樹冠茂密、果實分布位置不規則，以及機械臂須反覆移動所造成的採收效率問題。目前公司已完成四代硬體原型的果園測試，首先選擇酪梨作為開發對象。</p><p>【改變傳統機械臂逐果夾取的採收方式】</p><p>現有許多果樹採收機器人採用抓取與放置（pick-and-place）的作業方式。機械臂須先接近果實，利用末端夾具抓住果實並使其與果樹分離，再將機械臂收回、移至採收容器上方釋放果實，最後重新伸向下一顆待採果實。這種作業方式除了需要精確控制機械臂及夾具，也容易受到樹冠內枝條位置、葉片遮蔽及果實分布的影響。由於剛性機械臂需要相對明確的移動路徑，部分採收設備較適合樹形一致、採密植或棚架栽培的果園。</p><p>Picker改用具有柔性的中空手臂，使採收機構能穿過枝葉，接近樹冠較深處的果實。果梗剪斷後，果實沿著手臂內部滾送至標準採收箱，不必由機械臂夾持果實並將其移回。公司希望藉此降低單顆果實採收所需的機械臂移動次數，也減少果園為配合自動化採收而重新調整栽培型態的需求。</p><p>【利用電腦視覺判斷採收條件，記錄單株果樹採收情形】</p><p>設備搭載即時電腦視覺模型，於採收前辨識及評估果實成熟度、大小與品質，判斷果實是否符合採收條件。系統同時以個別果樹為單位，記錄已採收及留在樹上的果實，對於成熟時間不一致、需要分批採收的果園，這些紀錄可供後續採收作業參考。硬體採拖曳式設計，可接在曳引機後方，公司規劃由一名操作人員同時管理四至五組採收機具，未來也考慮與自動駕駛農用車輛整合。</p><p>【以樹冠茂密的酪梨作為開發對象】</p><p>公司自2025年2月展開技術開發，已在以色列果園測試四代採收機器人原型。選擇酪梨作為第一項開發作物，主要是因其樹冠茂密，果實容易受到葉片及枝條遮蔽，對人工及機器視覺辨識均具有挑戰性。後續規劃將採收機構延伸至柑橘、檸檬、梨及蘋果等果樹。</p><p>公司共同創辦人Yossi Rosenblum於2026年10月在倫敦舉辦的世界農業科技創新高峰會中，提出95％果實採收率的開發目標。在作業成本方面，公司以美國加州中央谷地的柑橘採收為例，估計傳統人工採收每900磅（約408公斤）果實的成本約為25美元；若採用設備租賃模式，目標為每箱20美元，較人工採收成本降低約20％。若果農直接購置設備，公司則設定降低50％人工採收成本的目標。</p><p>上述採收率及成本降幅均為企業提出的目標與試算。公司規劃於2027年1月開始客戶試驗，先在以色列進行，再擴展至加州及可能的西班牙果園，目標於2027年底部署六組設備。不同果園條件下的採收量、果實損傷率及長時間作業的穩定性，仍是評估設備實際應用價值的重要資訊。</p><p>資料來源：<br>Future Farming（2026-12-09）<br>https://www.futurefarming.com/tech-in-focus/field-robots/picker-avocado-harvesting-robot/<br>補充來源：<br>https://www.global-agriculture.com/ag-tech-research-news/picker-agrobotics-targets-95-fruit-capture-with-gripper-free-harvesting-arms/</p><div class="src"><strong>原始資料來源</strong><br>原文標題：Picker automates fruit picking with clipping and rolling instead of picking<br>原始網址：<a href="https://www.futurefarming.com/tech-in-focus/field-robots/picker-avocado-harvesting-robot/" target="_blank" rel="noopener nofollow">https://www.futurefarming.com/tech-in-focus/field-robots/picker-avocado-harvesting-robot/</a><br>發布日期：2026-12-09</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../682/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="669" data-ga-target-article-id="682" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/682.webp" width="1672" height="941" alt="無人機結合AI辨識與追蹤羊群，影像解析度影響個體辨識" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../682/" data-ga-event="related_article_click" data-ga-current-article-id="669" data-ga-target-article-id="682" data-ga-position="1" data-ga-relation-type="same_topic">無人機結合AI辨識與追蹤羊群，影像解析度影響個體辨識</a></h3><div class="meta"><span>發布日 2026-12-19</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../677/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="669" data-ga-target-article-id="677" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/677.webp" width="1672" height="941" alt="加拿大繪製7,300萬公頃農業地景，以AI模型評估農法、生產力及環境影響" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../677/" data-ga-event="related_article_click" data-ga-current-article-id="669" data-ga-target-article-id="677" data-ga-position="2" data-ga-relation-type="same_topic">加拿大繪製7,300萬公頃農業地景，以AI模型評估農法、生產力及環境影響</a></h3><div class="meta"><span>發布日 2026-12-19</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../648/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="669" data-ga-target-article-id="648" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/648.webp" width="1672" height="941" alt="美國利用衛星影像推估播種日期、辨識田區保育耕作" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../648/" data-ga-event="related_article_click" data-ga-current-article-id="669" data-ga-target-article-id="648" data-ga-position="3" data-ga-relation-type="same_topic">美國利用衛星影像推估播種日期、辨識田區保育耕作</a></h3><div class="meta"><span>發布日 2026-12-12</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../672/" data-ga-event="article_navigation_click" data-ga-current-article-id="669" data-ga-target-article-id="672" data-ga-direction="previous" title="美國大學生冰箱調查：僅12％在冰箱內放置溫度計"><span class="dir">← 上一篇</span><span class="ttl">美國大學生冰箱調查：僅12％在冰箱內放置溫度計</span></a><a class="next" href="../676/" data-ga-event="article_navigation_click" data-ga-current-article-id="669" data-ga-target-article-id="676" data-ga-direction="next" title="GLP-1藥物使用者的消費碳足跡：五種情境推估變動−17％至＋2％"><span class="dir">下一篇 →</span><span class="ttl">GLP-1藥物使用者的消費碳足跡：五種情境推估變動−17％至…</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>
