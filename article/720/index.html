@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多光譜影像結合AI分類蘋果缺陷，準確率96.9％，綠光波段影響最大｜農業科技觀測站</title>
+<meta name="description" content="厄瓜多研究團隊以多光譜影像訓練AI模型，將蘋果分為健康、碰傷、腐爛等六類，在CAPA資料集的準確率達96.9％。逐一移除波段測試時，拿掉綠光造成的準確率降幅最大；模型仍需以更多品種、產季與實際選果線驗證。">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/720/">
+<meta property="og:title" content="多光譜影像結合AI分類蘋果缺陷，準確率96.9％，綠光波段影響最大｜農業科技觀測站">
+<meta property="og:description" content="厄瓜多研究團隊以多光譜影像訓練AI模型，將蘋果分為健康、碰傷、腐爛等六類，在CAPA資料集的準確率達96.9％。逐一移除波段測試時，拿掉綠光造成的準確率降幅最大；模型仍需以更多品種、產季與實際選果線驗證。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/720/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/720.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "多光譜影像結合AI分類蘋果缺陷，準確率96.9％，綠光波段影響最大", "description": "厄瓜多研究團隊以多光譜影像訓練AI模型，將蘋果分為健康、碰傷、腐爛等六類，在CAPA資料集的準確率達96.9％。逐一移除波段測試時，拿掉綠光造成的準確率降幅最大；模型仍需以更多品種、產季與實際選果線驗證。", "datePublished": "2026-12-26", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/720/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/720.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>多光譜影像結合AI分類蘋果缺陷，準確率96.9％，綠光波段影響最大</h1><div class="meta"><span>發布日 2026-12-26</span><span>原文語言：英文</span><span>來源機構：Phys.org 農業</span><a class="tag" href="../../topic/a/">智慧農業與資料治理</a><a class="tag" href="../../country/global/">國際</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/720.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/720.webp" alt="多光譜影像結合AI分類蘋果缺陷，準確率96.9％，綠光波段影響最大" loading="lazy" referrerpolicy="no-referrer"></a><p>厄瓜多濱海高等理工學院（Escuela Superior Politécnica del Litoral）公布一項蘋果缺陷辨識研究，結合多光譜影像與深度學習，將蘋果影像分成健康、碰傷與腐爛等六類，在實驗資料集達到96.9％的準確率，綜合評估指標F1分數為0.956。研究也發現，綠光波段對辨識結果的影響最大。論文刊登於《Journal of Agriculture and Food Research》。</p><p>【有些損傷剛發生時，從外觀不容易察覺】</p><p>蘋果從採收、儲藏、運輸到上架，會經過多次搬運與碰撞。輕微碰傷、果肉內部變化或氣候逆境造成的斑點，剛開始可能不明顯，在人工選別時沒有被挑出來，經過一段時間才逐漸擴大。損傷果若與正常果一起儲藏或出貨，會影響整批產品的品質，也可能增加損耗。目前許多選果作業仍仰賴人工目視檢查。人工判斷較為主觀，不同人員的標準可能不一致，也很難看出初期的損傷。研究團隊希望利用影像設備與AI，讓選別結果更穩定，並及早找出有問題的果實。</p><p>【多光譜影像能觀察肉眼看不到的變化】</p><p>一般相機主要記錄紅、綠、藍等人眼看得到的光。多光譜影像則把光線分成不同波段，分別觀察果實在各波段的反射情形。果皮、組織結構或生理狀態發生變化時，反射的光線也可能改變，因此能找出一般照片不容易呈現的線索。研究使用蘋果品質研究常見的CAPA多光譜資料集，經過整理後分成六類，包括健康果、碰傷、腐爛、氣候逆境斑點、花萼與果梗。花萼和果梗是蘋果原有的部位，並非缺陷，但外觀與周圍果皮不同，自動檢測時容易被誤認為損傷。研究團隊把它們獨立分類，讓模型學會辨別，減少把正常果判成缺陷果的情形。</p><p>【加入注意力模組，讓AI找出較重要的資訊】</p><p>研究團隊比較DenseNet121、MobileNetV1與MobileNetV2等影像辨識模型，也測試加入注意力模組後的效果。注意力模組會讓模型學習哪些影像資訊較重要，類似人員檢查蘋果時，會特別留意可疑的區域。各種組合中，以MobileNetV2搭配SE（squeeze-and-excitation）注意力模組的表現最好，準確率達96.9％。F1分數同時考量缺陷是否被找出來，以及判定為缺陷的結果是否正確，數值越接近1，表示整體表現越好，這個模型的F1分數為0.956。</p><p>【先判斷有沒有缺陷，再分辨是哪一種】</p><p>研究另外提出兩階段的分類方式。第一階段先判斷蘋果是否正常，若發現可能有缺陷，再進入第二階段，辨識是碰傷、腐爛或其他問題。這種方式先完成整體篩選，再處理較細的分類。若日後應用在採後處理，業者可以先把疑似缺陷的蘋果分開，再依損傷種類安排儲藏、運送或其他用途，也能讓同一批出貨的蘋果品質更一致。</p><p>【移除綠光後準確率下降最多，有助於簡化設備】</p><p>為了了解哪些波段最重要，研究人員每次移除一個波段，再觀察準確率的變化。結果顯示，移除綠光時，準確率下降最多。團隊推測，這可能與葉綠素變化、細胞受損及組織含水量改變有關。紅邊與紅外線波段則提供補充資訊，有助於辨識果實表面或內部結構的變化。這項結果可供設備開發參考。能拍攝許多波段的影像設備通常較昂貴，若能找出最有用的波段，日後的選果設備就可能只保留必要的感測功能，降低成本，也讓系統更容易安裝與操作。</p><p>【還要在實際選果場測試不同品種與產季】</p><p>96.9％是模型在特定資料集與受控條件下的成績，不能直接當成選果場的實際準確率。蘋果的品種、採收季節與拍攝設備改變後，影像特徵也可能不同。研究團隊表示，後續必須增加蘋果品種與採收季節，並換用不同的影像系統，在實際的工業選果環境驗證。模型能否維持相同的準確度，要等這些測試完成後才能確認。</p><p>補充來源：<br>https://doi.org/10.1016/j.jafr.2026.103149</p><div class="src"><strong>原始資料來源</strong><br>原文標題：AI-based multispectral imaging method improves apple defect classification<br>原始網址：<a href="https://phys.org/news/2026-12-ai-based-multispectral-imaging-method.html" target="_blank" rel="noopener nofollow">https://phys.org/news/2026-12-ai-based-multispectral-imaging-method.html</a><br>發布日期：2026-12-21</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../682/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="720" data-ga-target-article-id="682" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/682.webp" width="1672" height="941" alt="無人機結合AI辨識與追蹤羊群，影像解析度影響個體辨識" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../682/" data-ga-event="related_article_click" data-ga-current-article-id="720" data-ga-target-article-id="682" data-ga-position="1" data-ga-relation-type="same_topic">無人機結合AI辨識與追蹤羊群，影像解析度影響個體辨識</a></h3><div class="meta"><span>發布日 2026-12-19</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../719/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="720" data-ga-target-article-id="719" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/719.webp" width="1672" height="941" alt="農業機器人的AI相機也有資安風險，影像擾動使果實與樹幹辨識大幅失準" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../719/" data-ga-event="related_article_click" data-ga-current-article-id="720" data-ga-target-article-id="719" data-ga-position="2" data-ga-relation-type="same_topic">農業機器人的AI相機也有資安風險，影像擾動使果實與樹幹辨識大幅失準</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../612/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="720" data-ga-target-article-id="612" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/612.webp" width="1672" height="941" alt="近紅外光譜結合AI辨識食品脂質轉移蛋白過敏原，模型準確率達87％" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../612/" data-ga-event="related_article_click" data-ga-current-article-id="720" data-ga-target-article-id="612" data-ga-position="3" data-ga-relation-type="same_topic">近紅外光譜結合AI辨識食品脂質轉移蛋白過敏原，模型準確率達87％</a></h3><div class="meta"><span>發布日 2026-12-08</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../719/" data-ga-event="article_navigation_click" data-ga-current-article-id="720" data-ga-target-article-id="719" data-ga-direction="previous" title="農業機器人的AI相機也有資安風險，影像擾動使果實與樹幹辨識大幅失準"><span class="dir">← 上一篇</span><span class="ttl">農業機器人的AI相機也有資安風險，影像擾動使果實與樹幹辨識大…</span></a><a class="next" href="../722/" data-ga-event="article_navigation_click" data-ga-current-article-id="720" data-ga-target-article-id="722" data-ga-direction="next" title="韓國番茄褐色皺紋果病毒防疫加嚴，確診育苗場須通過設施與種子兩項檢驗"><span class="dir">下一篇 →</span><span class="ttl">韓國番茄褐色皺紋果病毒防疫加嚴，確診育苗場須通過設施與種子兩…</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>

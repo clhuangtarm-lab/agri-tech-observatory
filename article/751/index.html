@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>菠菜基因編輯免組織培養：植物病毒遞送小型酵素，子代最高約10％出現變異｜農業科技觀測站</title>
+<meta name="description" content="日本農研機構以菸草脆裂病毒攜帶小型基因編輯酵素AsCas12f接種菠菜，採種後即可在子代篩選到基因改變的植株，條件合適時比例最高約10％，且變異可再遺傳。八成以上子代未檢出病毒基因體，編輯效率仍因目標基因而異。">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/751/">
+<meta property="og:title" content="菠菜基因編輯免組織培養：植物病毒遞送小型酵素，子代最高約10％出現變異｜農業科技觀測站">
+<meta property="og:description" content="日本農研機構以菸草脆裂病毒攜帶小型基因編輯酵素AsCas12f接種菠菜，採種後即可在子代篩選到基因改變的植株，條件合適時比例最高約10％，且變異可再遺傳。八成以上子代未檢出病毒基因體，編輯效率仍因目標基因而異。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/751/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/751.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "菠菜基因編輯免組織培養：植物病毒遞送小型酵素，子代最高約10％出現變異", "description": "日本農研機構以菸草脆裂病毒攜帶小型基因編輯酵素AsCas12f接種菠菜，採種後即可在子代篩選到基因改變的植株，條件合適時比例最高約10％，且變異可再遺傳。八成以上子代未檢出病毒基因體，編輯效率仍因目標基因而異。", "datePublished": "2026-12-26", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/751/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/751.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>菠菜基因編輯免組織培養：植物病毒遞送小型酵素，子代最高約10％出現變異</h1><div class="meta"><span>發布日 2026-12-26</span><span>原文語言：日文</span><span>來源機構：農研機構（NARO）</span><a class="tag" href="../../topic/b/">氣候韌性與風險管理</a><a class="tag" href="../../country/japan/">日本</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/751.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/751.webp" alt="菠菜基因編輯免組織培養：植物病毒遞送小型酵素，子代最高約10％出現變異" loading="lazy" referrerpolicy="no-referrer"></a><p>日本農研機構（NARO）開發出不必經過組織培養的菠菜基因編輯方法。研究人員把體積較小的基因編輯酵素裝進植物病毒，接種到菠菜幼苗後，再從植株產生的種子中，找出目標基因已經改變的後代。依處理條件不同，最高約有10％的子代出現目標變異。論文刊登於《Plant Cell Reports》。</p><p>【許多作物難以做基因編輯，問題出在組織培養】</p><p>基因編輯可以改變特定的基因，用來了解基因的功能，也能縮短作物改良的時間。傳統雜交育種必須從現有的品種與種原中尋找優良特性，如果原本就沒有合適的材料，改良便會受到限制。基因編輯直接改變作物本身的基因，因此有機會培育出抗病、耐熱、耐旱或營養價值更高的品種。</p><p>不過，多數植物要完成基因編輯，必須先把編輯酵素的基因送進細胞，再利用組織培養，讓這些細胞重新長成完整的植株。各種作物從細胞再生的能力差別很大，同一種作物的不同品種也可能不同。遇到不容易再生的作物，即使知道該改變哪一個基因，也很難得到編輯後的植株。菠菜就是典型的例子。它的營養價值高，也是日本列為重點穩定供應的「指定蔬菜」，但組織培養相當困難，基因功能研究與品種改良的進度因此受到影響。</p><p>【利用病毒把編輯工具送到植株各處】</p><p>植物病毒感染後會在植株內擴散，研究人員利用這項特性，把病毒改造成運送基因的工具，稱為病毒載體。這種方法可以直接在活的植株內進行編輯，省去培養細胞的步驟。病毒能攜帶的基因長度有限。常用的編輯酵素SpCas9體積較大，不容易放進病毒載體。農研機構改用較小的AsCas12f，並提高它的活性，2025年已先在菸草上試驗成功，這次再應用到菠菜。研究團隊選用菸草脆裂病毒（Tobacco rattle virus，TRV）作為載體。這種病毒可以感染菠菜，也容易到達莖頂的生長點附近。生長點的細胞日後會形成花與生殖細胞，如果基因在這裡發生改變，就有機會透過種子傳給下一代。</p><p>【接種幼苗、採收種子，再篩選下一代】</p><p>實際操作時，研究人員先把帶有編輯工具的病毒接種到多株菠菜幼苗。菠菜是雌雄異株作物，雌花與雄花長在不同植株，因此接種後要讓雌株與雄株授粉，再採收種子並種出下一代，檢查目標基因是否改變。一棵菠菜雌株可以產生數百至數千粒種子，即使只有一部分後代帶有變異，也能從大量種子中選出需要的個體。這個流程不需要特殊的細胞培養條件，操作步驟比原本簡單。</p><p>【白化植株證實基因變異可以傳給後代】</p><p>研究團隊以PDS基因作為測試對象。這個基因失去作用後，植株會呈現白色，方便用肉眼判斷編輯是否成功。團隊把帶有變異的雌株與雄株再次交配，下一代果然出現白化植株，確認改變後的基因可以遺傳。除了PDS，這套方法也能用來編輯其他基因。菸草脆裂病毒有時會經由種子傳給下一代，不過頻率不高。研究結果顯示，八成以上的子代沒有檢出病毒的基因體，因此可以從中選出已完成編輯、又不帶病毒的植株。農研機構也指出，這些編輯後的菠菜不含外來DNA。</p><p>【方法已經建立，實用品種還在後面】</p><p>目前完成的是基因編輯方法，還沒有育成具有特定優良性狀的菠菜新品種。不同基因的編輯效率並不相同，10％是部分條件下的最高值，不能視為所有目標都能達到的比例。農研機構下一步會利用這套方法研究菠菜的基因功能，並朝抗病、耐熱、耐旱與提高營養價值等方向改良，同時提高編輯效率。團隊也會測試其他不容易組織培養的作物，評估這套方法能否擴大使用。</p><p>補充來源：<br>https://doi.org/10.1007/s00299-026-04042-x</p><div class="src"><strong>原始資料來源</strong><br>原文標題：(研究成果) 組織培養なしでホウレンソウのゲノム編集に成功 | プレスリリース・広報<br>原始網址：<a href="https://www.naro.go.jp/publicity_report/press/laboratory/nias/178542.html" target="_blank" rel="noopener nofollow">https://www.naro.go.jp/publicity_report/press/laboratory/nias/178542.html</a><br>發布日期：2026-12-09</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../750/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="751" data-ga-target-article-id="750" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/750.webp" width="1672" height="941" alt="日本推出育種支援系統NAROBSS，可預測水稻、大豆與小麥雜交後代表現" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../750/" data-ga-event="related_article_click" data-ga-current-article-id="751" data-ga-target-article-id="750" data-ga-position="1" data-ga-relation-type="same_topic">日本推出育種支援系統NAROBSS，可預測水稻、大豆與小麥雜交後代表現</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/b/">氣候韌性與風險管理</a></div></div><div class="rcard"><a class="rthumb" href="../749/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="751" data-ga-target-article-id="749" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/749.webp" width="1672" height="941" alt="深根與淺根基因組合的水稻，在馬達加斯加貧瘠水田平均增產22％" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../749/" data-ga-event="related_article_click" data-ga-current-article-id="751" data-ga-target-article-id="749" data-ga-position="2" data-ga-relation-type="same_topic">深根與淺根基因組合的水稻，在馬達加斯加貧瘠水田平均增產22％</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/b/">氣候韌性與風險管理</a></div></div><div class="rcard"><a class="rthumb" href="../753/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="751" data-ga-target-article-id="753" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/753.webp" width="1672" height="941" alt="肯亞642座農場12年資料：推拉式間作玉米每公頃4.6公噸，高溫下仍穩定" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../753/" data-ga-event="related_article_click" data-ga-current-article-id="751" data-ga-target-article-id="753" data-ga-position="3" data-ga-relation-type="same_topic">肯亞642座農場12年資料：推拉式間作玉米每公頃4.6公噸，高溫下仍穩定</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/b/">氣候韌性與風險管理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../750/" data-ga-event="article_navigation_click" data-ga-current-article-id="751" data-ga-target-article-id="750" data-ga-direction="previous" title="日本推出育種支援系統NAROBSS，可預測水稻、大豆與小麥雜交後代表現"><span class="dir">← 上一篇</span><span class="ttl">日本推出育種支援系統NAROBSS，可預測水稻、大豆與小麥雜…</span></a><a class="next" href="../753/" data-ga-event="article_navigation_click" data-ga-current-article-id="751" data-ga-target-article-id="753" data-ga-direction="next" title="肯亞642座農場12年資料：推拉式間作玉米每公頃4.6公噸，高溫下仍穩定"><span class="dir">下一篇 →</span><span class="ttl">肯亞642座農場12年資料：推拉式間作玉米每公頃4.6公噸…</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>

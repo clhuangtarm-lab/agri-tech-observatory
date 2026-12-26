@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單波束聲納結合深度學習，NOAA繪製阿拉斯加灣海床底質圖｜農業科技觀測站</title>
+<meta name="description" content="美國海洋漁業局以水下立體相機影像比對單波束聲納資料，訓練AI辨識阿拉斯加灣的砂、泥、礫石與岩盤。底質圖誤差約12％，砂泥辨識精確率約94％、岩盤約78％，可協助規劃拖網調查，也讓累積數十年的聲納資料有新用途。">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/747/">
+<meta property="og:title" content="單波束聲納結合深度學習，NOAA繪製阿拉斯加灣海床底質圖｜農業科技觀測站">
+<meta property="og:description" content="美國海洋漁業局以水下立體相機影像比對單波束聲納資料，訓練AI辨識阿拉斯加灣的砂、泥、礫石與岩盤。底質圖誤差約12％，砂泥辨識精確率約94％、岩盤約78％，可協助規劃拖網調查，也讓累積數十年的聲納資料有新用途。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/747/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/747.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "單波束聲納結合深度學習，NOAA繪製阿拉斯加灣海床底質圖", "description": "美國海洋漁業局以水下立體相機影像比對單波束聲納資料，訓練AI辨識阿拉斯加灣的砂、泥、礫石與岩盤。底質圖誤差約12％，砂泥辨識精確率約94％、岩盤約78％，可協助規劃拖網調查，也讓累積數十年的聲納資料有新用途。", "datePublished": "2026-12-26", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/747/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/747.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>單波束聲納結合深度學習，NOAA繪製阿拉斯加灣海床底質圖</h1><div class="meta"><span>發布日 2026-12-26</span><span>原文語言：英文</span><span>來源機構：NOAA Fisheries（美國海洋漁業局）</span><a class="tag" href="../../topic/f/">智慧漁業與水產養殖</a><a class="tag" href="../../country/us/">美國</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/747.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/747.webp" alt="單波束聲納結合深度學習，NOAA繪製阿拉斯加灣海床底質圖" loading="lazy" referrerpolicy="no-referrer"></a><p>美國國家海洋暨大氣總署（NOAA）海洋漁業局公布一項2026年的研究，利用既有的聲納資料與水下影像，結合深度學習，繪製阿拉斯加灣的海床底質圖。模型可以辨識砂、泥、礫石與岩石等不同底質，整體誤差約12％。這些圖資可用於漁業調查、海洋保育與科學研究。</p><p>【海床的組成影響魚類棲地，也影響漁業調查】</p><p>海床並非到處都是平坦的砂地。有些地方布滿泥沙，有些則是礫石、岩盤、陡坡或海底峽谷。不同環境會有不同的魚類與底棲生物，研究人員了解海床的組成，才能進一步分析魚類喜歡棲息在哪些地方。漁業資源調查也需要這些資訊。研究船常用拖網採集魚類樣本，如果海床崎嶇或布滿岩石，拖網就不容易作業。事先知道哪些海域適合拖網，有助於規劃調查路線，也能找出不容易取得資料的區域。</p><p>【水下相機看得清楚，聲納能涵蓋更大範圍】</p><p>水下相機可以直接拍攝海床，但能看到的範圍有限。聲納則能在船隻航行時持續發出聲波，再接收反射回來的訊號。聲波碰到砂、泥或岩石時，回波的特性不同，科學家便能利用這些差異推測海床種類。常見的聲納分為多波束與單波束。多波束聲納會同時發出多道聲波，以扇形涵蓋較大範圍，得到的資料較詳細，但設備較複雜，也不是每次調查都能使用。單波束聲納的價格較低、使用較普遍，美國在阿拉斯加聯邦水域的漁業調查已使用數十年。這些單波束資料主要用來了解水中的魚群，海床反射的訊號也同時被記錄下來，卻很少充分利用。研究團隊希望透過機器學習，從這些既有資料中找出更多海床資訊。</p><p>【先由專家辨識影像，再訓練AI判讀聲納】</p><p>研究分成兩個階段。第一階段使用立體相機，由船隻緩慢拖行，沿著海床拍攝。專家先為部分影像標示底質種類，再利用這些資料訓練AI，讓模型自動分類其餘影像，整理出不同的海床棲地類型。</p><p>第二階段把影像分類結果，與同一地點收集的聲納訊號配對。研究團隊將聲納資料整理成類似影像的回聲圖，再交給卷積神經網路（convolutional neural network）分析。這類模型原本常用於辨識照片，可以從大量資料中找出重要的特徵，並減少雜訊的影響；分析時也能加入水深等資料，協助判斷。完成訓練後，模型就能根據聲納訊號推估海床種類，不必在每個地點都拍攝影像。主持研究的Karuna Agarwal表示，團隊使用20台虛擬電腦進行雲端運算，加快資料處理速度。</p><p>【砂泥地的辨識結果較好，岩盤較容易出錯】</p><p>研究人員分別使用五種頻率與兩種頻率的聲納資料測試，模型都有不錯的表現。判斷某個地點以哪一種底質為主時，砂與泥的精確率約為94％，岩盤約78％。研究團隊也把完成的底質圖，與既有的棲地圖及拖網適宜性地圖比對，結果大致相符。原有圖資只涵蓋阿拉斯加灣的部分範圍，新的方法則能利用長期累積的聲納資料，補充其他海域的資訊。</p><p>【未來可在航行途中，即時判斷海床狀況】</p><p>研究人員指出，模型能即時處理資料。調查船若要尋找特定地形採集魚類樣本，就能一邊航行，一邊了解下方的海床狀況。底質圖也有助於研究魚種分布、規劃拖網調查，並提供漁業資源管理使用。目前的分類結果仍有不確定性，增加訓練資料後還有改善空間。這套方法可以應用在海床類型相近的其他海域，若棲地結構較複雜，模型就需要重新調整。水下影像仍是訓練與檢查模型的重要依據，不能完全由聲納取代。</p><div class="src"><strong>原始資料來源</strong><br>原文標題：Using Deep Learning to Determine Substrate Types in the Gulf of Alaska<br>原始網址：<a href="https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska" target="_blank" rel="noopener nofollow">https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska</a><br>發布日期：2026-12-22</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../711/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="747" data-ga-target-article-id="711" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/711.webp" width="1672" height="941" alt="美國海洋休閒漁業更新漁獲量估計方法，並調整配額及參與管道" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../711/" data-ga-event="related_article_click" data-ga-current-article-id="747" data-ga-target-article-id="711" data-ga-position="1" data-ga-relation-type="same_topic">美國海洋休閒漁業更新漁獲量估計方法，並調整配額及參與管道</a></h3><div class="meta"><span>發布日 2026-12-20</span></div><div><a class="tag" href="../../topic/f/">智慧漁業與水產養殖</a></div></div><div class="rcard"><a class="rthumb" href="../745/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="747" data-ga-target-article-id="745" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/745.webp" width="1672" height="941" alt="美國新農業法案設立水產辦公室，區域養殖中心年度授權增至1,500萬美元" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../745/" data-ga-event="related_article_click" data-ga-current-article-id="747" data-ga-target-article-id="745" data-ga-position="2" data-ga-relation-type="same_topic">美國新農業法案設立水產辦公室，區域養殖中心年度授權增至1,500萬美元</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/f/">智慧漁業與水產養殖</a></div></div><div class="rcard"><a class="rthumb" href="../713/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="747" data-ga-target-article-id="713" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/713.webp" width="1672" height="941" alt="以20年延繩釣與曳繩釣資料分析鬼頭刀季節洄游及可捕性變化" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../713/" data-ga-event="related_article_click" data-ga-current-article-id="747" data-ga-target-article-id="713" data-ga-position="3" data-ga-relation-type="same_topic">以20年延繩釣與曳繩釣資料分析鬼頭刀季節洄游及可捕性變化</a></h3><div class="meta"><span>發布日 2026-12-20</span></div><div><a class="tag" href="../../topic/f/">智慧漁業與水產養殖</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../746/" data-ga-event="article_navigation_click" data-ga-current-article-id="747" data-ga-target-article-id="746" data-ga-direction="previous" title="ASC新版養殖場標準開始驗證，飼料驗證廠增至33國153處"><span class="dir">← 上一篇</span><span class="ttl">ASC新版養殖場標準開始驗證，飼料驗證廠增至33國153處</span></a><a class="next" href="../748/" data-ga-event="article_navigation_click" data-ga-current-article-id="747" data-ga-target-article-id="748" data-ga-direction="next" title="日本草莓溫室實測：地下水熱泵加雙層保溫幕，暖房能源減58％、碳排減68％"><span class="dir">下一篇 →</span><span class="ttl">日本草莓溫室實測：地下水熱泵加雙層保溫幕，暖房能源減58％…</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>

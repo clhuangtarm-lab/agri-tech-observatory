@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本農用機器人以光達辨識溫室通道，番茄與草莓園可自動行走噴藥｜農業科技觀測站</title>
+<meta name="description" content="日本M2 Labo公司為農用機器人MobileMover推出溫室自動行走功能，以光達辨識兩側植株或栽培架，在衛星定位訊號不佳的室內沿通道前進。農民可在溫室外操作噴藥，減少夏季穿著防護衣作業的負擔；換到下一條通道仍需人工遙控。">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/726/">
+<meta property="og:title" content="日本農用機器人以光達辨識溫室通道，番茄與草莓園可自動行走噴藥｜農業科技觀測站">
+<meta property="og:description" content="日本M2 Labo公司為農用機器人MobileMover推出溫室自動行走功能，以光達辨識兩側植株或栽培架，在衛星定位訊號不佳的室內沿通道前進。農民可在溫室外操作噴藥，減少夏季穿著防護衣作業的負擔；換到下一條通道仍需人工遙控。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/726/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/726.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "日本農用機器人以光達辨識溫室通道，番茄與草莓園可自動行走噴藥", "description": "日本M2 Labo公司為農用機器人MobileMover推出溫室自動行走功能，以光達辨識兩側植株或栽培架，在衛星定位訊號不佳的室內沿通道前進。農民可在溫室外操作噴藥，減少夏季穿著防護衣作業的負擔；換到下一條通道仍需人工遙控。", "datePublished": "2026-12-26", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/726/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/726.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>日本農用機器人以光達辨識溫室通道，番茄與草莓園可自動行走噴藥</h1><div class="meta"><span>發布日 2026-12-26</span><span>原文語言：日文</span><span>來源機構：マイナビ農業</span><a class="tag" href="../../topic/a/">智慧農業與資料治理</a><a class="tag" href="../../country/japan/">日本</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/726.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/726.webp" alt="日本農用機器人以光達辨識溫室通道，番茄與草莓園可自動行走噴藥" loading="lazy" referrerpolicy="no-referrer"></a><p>日本新創公司M2 Labo（エムスクエア・ラボ）為農用機器人MobileMover開發溫室自動行走功能，2026年12月1日開始銷售。機器人利用光達辨識兩側的番茄植株或草莓栽培架，沿著通道中央行走，可用來噴灑農藥。操作人員不必進入高溫的溫室，也能完成防治作業。</p><p>【可更換配件的小型載具，一機多用】</p><p>MobileMover由位於靜岡縣牧之原市的M2 Labo開發，2026年1月上市。車身約1公尺長、60公分寬，載台高度不到50公分，以四個車輪行走。它的設計類似一台小型載具，農民可以依照需要更換配件。目前可搭配的裝置包括割草機、搬運平台與噴藥設備。割草機利用上下兩排刀片往復移動剪斷雜草；搬運平台可以放置採收後的農產品；噴藥設備則能處理較高的作物，也能在低處噴灑除草劑。公司開發配件時，優先處理農民較常使用的功能。</p><p>【衛星定位在溫室內不夠準確，改用光達找路】</p><p>機器人原本就能以遙控器操作，也能透過專用應用程式設定路線，利用衛星定位系統自動行走。不過溫室會影響衛星定位，機器人很難準確掌握位置，自動行走功能先前只能用於室外。新功能「Autodrive Scan」改用裝在車頭的光達（LiDAR）。光達會發出雷射光，測量周圍物體的距離。機器人在溫室內行走時，會把兩側的番茄植株或草莓架視為牆壁，計算出中間的位置，再沿著通道前進。目前以番茄溫室與高架草莓溫室為主要對象，因為這兩種栽培方式通常有足夠的通道空間。</p><p>【噴完一條通道自動返回，換行仍由人員操作】</p><p>操作人員按下遙控器後，機器人會一邊沿著通道前進，一邊噴灑農藥，到達盡頭後自動回到起點。準備進入下一條通道時，再由人員遙控移到新的起始位置。若加入自動迴轉與換行功能，農民可以完全離開現場，去做其他工作或休息，但機器人的價格也會明顯提高。公司訪談農民後認為，即使保留人工換行，這項設備仍能解決夏季噴藥的主要問題，因此選擇先把價格控制在農民較能接受的範圍。</p><p>【不必在高溫環境穿著防護衣噴藥】</p><p>夏季溫室十分悶熱，噴灑農藥時又必須穿著防護衣。室內空氣流動較少，藥霧容易附著在衣服與皮膚上，防護衣雖然能減少接觸，也會讓人更熱。使用機器人後，操作人員可以留在不需要穿防護衣的地方遙控，降低高溫與接觸藥液的負擔。對設施農業來說，這項好處與節省人力同樣重要。公司也提到，機器人的農藥用量往往比人工少。人員噴藥時擔心防治不足，常會多噴一些；在公司進行的示範試驗中，機器人減少用量後，沒有出現病蟲害損失。不過報導沒有提供減藥比例、試驗面積與作物條件，這項結果還不能視為所有溫室都能達到的效果。</p><p>【基本車體160萬日圓，溫室功能另加130萬日圓】</p><p>MobileMover基本車體售價為160萬日圓，溫室自動行走功能為130萬日圓，兩者都未含稅。加上其他配件後，價格還會增加。日本農民購買這類設備時可能使用補助，但通常仍要自行負擔一部分費用。公司代表加藤百合子表示，開發時會避免加入過多不必要的功能，讓設備維持實用，也讓農民較容易購買。她把MobileMover稱為「農家的夥伴」，希望農民可以把機器人放上小貨車，每天帶到不同的田區工作。這項設備適合通道寬度足夠、兩側有明顯植株或栽培架的溫室。農民選購時，除了比較價格，也要確認機器人能否順利通過自己的溫室，以及藥液是否均勻附著到作物。</p><div class="src"><strong>原始資料來源</strong><br>原文標題：GPSが届かないハウス内でも自動走行 買いやすさも追及した「農家の相棒」ロボットの正体<br>原始網址：<a href="https://agri.mynavi.jp/2026_12_21_637463/" target="_blank" rel="noopener nofollow">https://agri.mynavi.jp/2026_12_21_637463/</a><br>發布日期：2026-12-20</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../724/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="726" data-ga-target-article-id="724" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/724.webp" width="1672" height="941" alt="福井縣規劃以AI資料中心排熱供應番茄溫室，目標減少八成暖房重油" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../724/" data-ga-event="related_article_click" data-ga-current-article-id="726" data-ga-target-article-id="724" data-ga-position="1" data-ga-relation-type="same_topic">福井縣規劃以AI資料中心排熱供應番茄溫室，目標減少八成暖房重油</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../741/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="726" data-ga-target-article-id="741" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/741.webp" width="1672" height="941" alt="法國Naïo推出電動履帶機器人Sanka，可掛載既有農具在果園自主作業" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../741/" data-ga-event="related_article_click" data-ga-current-article-id="726" data-ga-target-article-id="741" data-ga-position="2" data-ga-relation-type="same_topic">法國Naïo推出電動履帶機器人Sanka，可掛載既有農具在果園自主作業</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../735/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="726" data-ga-target-article-id="735" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/735.webp" width="1672" height="941" alt="日本新認定六件智慧農業開發計畫，選果、放牧與菇類栽培納入稅制金融支援" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../735/" data-ga-event="related_article_click" data-ga-current-article-id="726" data-ga-target-article-id="735" data-ga-position="3" data-ga-relation-type="same_topic">日本新認定六件智慧農業開發計畫，選果、放牧與菇類栽培納入稅制金融支援</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../724/" data-ga-event="article_navigation_click" data-ga-current-article-id="726" data-ga-target-article-id="724" data-ga-direction="previous" title="福井縣規劃以AI資料中心排熱供應番茄溫室，目標減少八成暖房重油"><span class="dir">← 上一篇</span><span class="ttl">福井縣規劃以AI資料中心排熱供應番茄溫室，目標減少八成暖房重…</span></a><a class="next" href="../727/" data-ga-event="article_navigation_click" data-ga-current-article-id="726" data-ga-target-article-id="727" data-ga-direction="next" title="修枝剪怎麼選？日本果農依枝條粗細、手掌大小與作業量整理選購重點"><span class="dir">下一篇 →</span><span class="ttl">修枝剪怎麼選？日本果農依枝條粗細、手掌大小與作業量整理選購重…</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>

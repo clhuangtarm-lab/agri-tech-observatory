@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>農業機器人的AI相機也有資安風險，影像擾動使果實與樹幹辨識大幅失準｜農業科技觀測站</title>
+<meta name="description" content="佛羅里達大學以Agrosense v2農業機器人平台測試兩個果園辨識模型，發現刻意加入的影像擾動會大幅降低樹幹與果實的偵測能力，誤差還會影響後續計數。利用另一個模型製作的擾動影像也能奏效，攻擊者不必掌握目標模型的內部資訊。">
+<link rel="canonical" href="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/719/">
+<meta property="og:title" content="農業機器人的AI相機也有資安風險，影像擾動使果實與樹幹辨識大幅失準｜農業科技觀測站">
+<meta property="og:description" content="佛羅里達大學以Agrosense v2農業機器人平台測試兩個果園辨識模型，發現刻意加入的影像擾動會大幅降低樹幹與果實的偵測能力，誤差還會影響後續計數。利用另一個模型製作的擾動影像也能奏效，攻擊者不必掌握目標模型的內部資訊。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="農業科技觀測站">
+<meta property="og:url" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/article/719/">
+<meta property="og:image" content="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/719.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+@media (prefers-color-scheme:dark){:root{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}}
+:root[data-theme="light"]{--bg:#f7f8f6;--card:#fff;--ink:#1f2a22;--sub:#5c6b5f;--line:#e2e7de;
+  --accent:#2f7d4f;--accent-ink:#fff;--tag:#eef4ee;--warn:#b25a00;}
+:root[data-theme="dark"]{--bg:#151a16;--card:#1e251f;--ink:#e8efe8;--sub:#9fb0a2;
+  --line:#2c352d;--accent:#4faa72;--accent-ink:#0c110d;--tag:#26302a;--warn:#e0a458;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;}
+a{color:inherit;}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;}
+.brand small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px;}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:4px 2px;border-bottom:2px solid transparent;}
+nav a:hover{color:var(--ink);}
+.search{display:flex;gap:6px;}
+.search input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);}
+.search button{padding:6px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:14px;}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance;}
+h2{font-size:19px;margin:26px 0 10px;}
+.lead{color:var(--sub);margin:0 0 20px;max-width:60ch;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;}
+.card h3{margin:0 0 6px;font-size:17px;}
+.card h3 a{text-decoration:none;}
+.card h3 a:hover{color:var(--accent);}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;}
+.tag{display:inline-block;background:var(--tag);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none;margin:2px 4px 2px 0;}
+.tag:hover{color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;}
+.article p{margin:0 0 1em;}
+.article img.hero{width:100%;height:auto;border-radius:10px;margin:0 0 18px;}
+.article-html{line-height:1.85;}
+.article-html p{margin:0 0 1em;}
+.article-html img{max-width:100%;height:auto;display:block;margin:14px 0;border-radius:8px;}
+.article-html figure{margin:14px 0;}
+.article-html figcaption{font-size:13px;color:var(--sub);margin-top:4px;}
+.article-html a{color:var(--accent);text-decoration:underline;}
+.article-html blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line);color:var(--sub);}
+.src{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;padding-top:14px;}
+.empty{color:var(--sub);padding:30px 0;text-align:center;}
+.cardimg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);}
+.cardimg.cover{object-fit:cover;}
+.cardimg.contain{object-fit:contain;background:var(--tag);}
+.hcard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+.hcard .hthumb{display:block;}
+.hcard .hbody h3{margin-top:0;}
+.related{margin-top:30px;}
+.related h2{margin:0 0 12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rcard .rthumb{display:block;}
+.rcard h3{margin:0;font-size:15px;line-height:1.5;}
+.rcard h3 a{text-decoration:none;}
+.rcard h3 a:hover{color:var(--accent);}
+.rcard .meta{margin:0;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;min-width:0;}
+.pager a:hover{border-color:var(--accent);}
+.pager .dir{display:block;font-size:12.5px;color:var(--sub);}
+.pager .ttl{display:block;font-size:14.5px;line-height:1.5;}
+.pager .next{text-align:right;}
+.pager .spacer{display:block;}
+@media (max-width:720px){
+  .hcard{grid-template-columns:1fr;gap:10px;}
+  .related-grid{grid-template-columns:1fr;}
+  .pager{grid-template-columns:1fr;}
+  .pager .next{text-align:left;}
+  .pager .spacer{display:none;}
+}
+footer{max-width:1000px;margin:0 auto;padding:20px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWDFFSY3S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DNWDFFSY3S");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "農業機器人的AI相機也有資安風險，影像擾動使果實與樹幹辨識大幅失準", "description": "佛羅里達大學以Agrosense v2農業機器人平台測試兩個果園辨識模型，發現刻意加入的影像擾動會大幅降低樹幹與果實的偵測能力，誤差還會影響後續計數。利用另一個模型製作的擾動影像也能奏效，攻擊者不必掌握目標模型的內部資訊。", "datePublished": "2026-12-26", "inLanguage": "zh-Hant", "url": "https://clhuangtarm-lab.github.io/agri-tech-observatory/article/719/", "author": {"@type": "Organization", "name": "農業科技觀測站"}, "publisher": {"@type": "Organization", "name": "農業科技觀測站"}, "image": ["https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/719.webp"]}</script>
+
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="../../">農業科技觀測站 <small>國際農業科技情報</small></a>
+  <nav>
+    <a href="../../">首頁</a>
+    <a href="../../articles/">文章總覽</a>
+    <a href="../../topics/">主題分類</a>
+  </nav>
+  <form class="search" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="關鍵字搜尋…" aria-label="搜尋">
+    <button>搜尋</button>
+  </form>
+</div></header>
+<main><article class="article"><h1>農業機器人的AI相機也有資安風險，影像擾動使果實與樹幹辨識大幅失準</h1><div class="meta"><span>發布日 2026-12-26</span><span>原文語言：英文</span><span>來源機構：Phys.org 農業</span><a class="tag" href="../../topic/a/">智慧農業與資料治理</a><a class="tag" href="../../country/us/">美國</a></div><a href="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/719.webp" target="_blank" rel="noopener noreferrer"><img class="hero" src="https://clhuangtarm-lab.github.io/agri-tech-observatory/images/cards/719.webp" alt="農業機器人的AI相機也有資安風險，影像擾動使果實與樹幹辨識大幅失準" loading="lazy" referrerpolicy="no-referrer"></a><p>美國佛羅里達大學的研究團隊發現，農業機器人用來辨識樹幹與果實的AI相機，可能因為影像受到刻意干擾而判斷錯誤。原本辨識正確的模型，在照片像素被修改後，偵測能力大幅下降，錯誤也會影響後續的果樹與果實數量統計。研究以農業機器人平台Agrosense v2為案例，刊登於《Smart Agricultural Technology》。</p><p>【農業機器人越依賴相機，影像正確性就越重要】</p><p>搭載AI的相機已逐漸用於果園與農田。機器人可以透過影像找到樹幹、辨識果實，並收集作物生長與估算產量所需的資料。相機拍攝的畫面，會先由AI轉換成樹木與果實的位置等資訊，再提供給導航、計數或管理系統使用。研究人員把這個負責「看懂影像」的部分稱為感知層。如果感知層一開始就判斷錯誤，後面的系統即使運作正常，也會依據錯誤的資料做決定。例如漏看部分果實，產量估算就會受影響；沒有辨識出樹幹，樹木數量與果園監測資料也會跟著出錯。</p><p>過去討論智慧農業的資安問題，多半關注網路連線與通訊系統。資安研究人員曾證實，連網的農業機械可能遭到遠端入侵，農業單位也發生過實際的網路攻擊事件。相較之下，相機影像本身是否容易被干擾，受到的關注少了許多。這次研究結合資訊安全、AI與農業工程專長，檢查的正是這個較少被注意的環節。</p><p>【只改變照片像素，就能讓AI看錯】</p><p>研究團隊測試兩個用來辨識果園樹幹與果實的AI模型。在正常影像中，模型可以準確找到目標。研究人員接著在影像中加入經過計算的數位干擾，模型的辨識能力便明顯下降。這種影像稱為對抗樣本（adversarial examples）。果園裡的樹木與果實沒有任何改變，攻擊者只修改照片中的像素，利用AI判讀影像時的弱點，引導模型做出錯誤判斷。它與一般的畫面模糊不同，干擾內容是特別針對模型的弱點製作。</p><p>【相機、機具震動與通訊系統，都可能成為攻擊途徑】</p><p>參與研究的佛羅里達大學教授Prabhat Mishra說明，攻擊者可以透過多種方式干擾影像。相機若被植入惡意程式，拍出的照片可能充滿雜訊；農業機械若被操控而產生晃動或震動，也會得到無法使用的影像。攻擊者還可能進入系統的通訊設備、感測器或致動器，產生錯誤或容易誤導模型的畫面。研究人員指出，這些方法不一定要接近農業機械才能執行。因此，農場除了保管好機具，也要留意遠端連線與各項裝置的安全。</p><p>【不清楚模型內容，也可能干擾成功】</p><p>研究團隊還想知道，攻擊者若沒有取得農場使用的AI模型，是否仍能造成影響。他們另外訓練一個模型，利用它製作干擾影像，再拿去測試原本的農業辨識模型。結果顯示，目標模型的表現同樣大幅下降。這項結果代表，廠商即使沒有對外公開模型的內部資料，也不能保證系統安全。不同模型之間可能有相似的弱點，為某個模型製作的干擾影像，也可能讓另一個模型判斷錯誤。</p><p>【從單張影像到整套作業，都需要納入安全測試】</p><p>研究團隊除了計算辨識準確度，也觀察錯誤如何影響樹木與果實計數，並測試常見的防禦方法。這種評估方式能看出單張影像的錯誤，最後會對農場取得的資料造成多大影響。佛羅里達大學公布的資料沒有列出準確度下降的具體數字，也沒有說明各種防禦方法的成效，詳細結果須查閱論文。這項研究的測試以影像資料與特定機器人平台為主，不代表目前農場的機器人已普遍受到這類攻擊。隨著農業機器人陸續進入果園，設備開發者除了在正常環境測試準確度，也應把影像異常、惡意干擾與辨識錯誤後的處理方式納入測試。</p><p>補充來源：<br>https://doi.org/10.1016/j.atech.2026.102697</p><div class="src"><strong>原始資料來源</strong><br>原文標題：Simple trick can fool the AI cameras guiding farm robots<br>原始網址：<a href="https://phys.org/news/2026-12-simple-ai-cameras-farm-robots.html" target="_blank" rel="noopener nofollow">https://phys.org/news/2026-12-simple-ai-cameras-farm-robots.html</a><br>發布日期：2026-12-22</div></article><section class="related" aria-labelledby="related-h"><h2 id="related-h">延伸閱讀</h2><div class="related-grid"><div class="rcard"><a class="rthumb" href="../720/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="719" data-ga-target-article-id="720" data-ga-position="1" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/720.webp" width="1672" height="941" alt="多光譜影像結合AI分類蘋果缺陷，準確率96.9％，綠光波段影響最大" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../720/" data-ga-event="related_article_click" data-ga-current-article-id="719" data-ga-target-article-id="720" data-ga-position="1" data-ga-relation-type="same_topic">多光譜影像結合AI分類蘋果缺陷，準確率96.9％，綠光波段影響最大</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../741/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="719" data-ga-target-article-id="741" data-ga-position="2" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/741.webp" width="1672" height="941" alt="法國Naïo推出電動履帶機器人Sanka，可掛載既有農具在果園自主作業" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../741/" data-ga-event="related_article_click" data-ga-current-article-id="719" data-ga-target-article-id="741" data-ga-position="2" data-ga-relation-type="same_topic">法國Naïo推出電動履帶機器人Sanka，可掛載既有農具在果園自主作業</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div><div class="rcard"><a class="rthumb" href="../735/" tabindex="-1" data-ga-event="related_article_click" data-ga-current-article-id="719" data-ga-target-article-id="735" data-ga-position="3" data-ga-relation-type="same_topic"><img class="cardimg cover" src="../../images/cards/735.webp" width="1672" height="941" alt="日本新認定六件智慧農業開發計畫，選果、放牧與菇類栽培納入稅制金融支援" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></a><h3><a href="../735/" data-ga-event="related_article_click" data-ga-current-article-id="719" data-ga-target-article-id="735" data-ga-position="3" data-ga-relation-type="same_topic">日本新認定六件智慧農業開發計畫，選果、放牧與菇類栽培納入稅制金融支援</a></h3><div class="meta"><span>發布日 2026-12-26</span></div><div><a class="tag" href="../../topic/a/">智慧農業與資料治理</a></div></div></div></section><nav class="pager" aria-label="文章導覽"><a class="prev" href="../717/" data-ga-event="article_navigation_click" data-ga-current-article-id="719" data-ga-target-article-id="717" data-ga-direction="previous" title="歐洲有機農業AI助理提案：由農民與輔導人員共作，重複利用驗證資料"><span class="dir">← 上一篇</span><span class="ttl">歐洲有機農業AI助理提案：由農民與輔導人員共作，重複利用驗證…</span></a><a class="next" href="../720/" data-ga-event="article_navigation_click" data-ga-current-article-id="719" data-ga-target-article-id="720" data-ga-direction="next" title="多光譜影像結合AI分類蘋果缺陷，準確率96.9％，綠光波段影響最大"><span class="dir">下一篇 →</span><span class="ttl">多光譜影像結合AI分類蘋果缺陷，準確率96.9％，綠光波段影…</span></a></nav><script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ga-event]');
+  if(!a||typeof gtag!=='function')return;
+  var d=a.dataset,name=d.gaEvent,p={transport_type:'beacon'};
+  if(name==='related_article_click'){p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.position=Number(d.gaPosition);p.relation_type=d.gaRelationType;}
+  else{p.current_article_id=d.gaCurrentArticleId;p.target_article_id=d.gaTargetArticleId;p.direction=d.gaDirection;}
+  gtag('event',name,p);
+});
+</script></main>
+<footer>農業科技觀測站 · 為個人研究與內容經營用途。<br>
+內容為AI翻譯並經人工複查後發布，聯絡信箱：clhuang.tarm@gmail.com。</footer>
+</body>
+</html>
